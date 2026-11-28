@@ -1,6 +1,6 @@
 # Design System Plan
 
-> **Current system (2026-11-28): "Zapier Warm Automation"**. The tokens live in `app/styles.css` `:root`, and the source is saved at `docs/reference/design-zapier-warm.md`. Creme `#fffefb` canvas, warm ink `#201515`, sand borders `#d6d1c4` and `#c5c0b1`, orange `#ff4f00` CTAs with `#201515` text, `#b83a00` for orange text, Inter and JetBrains Mono, 12px cards, pill buttons and chips, orange inset tab underlines, warm-charcoal dark mode. See DECISION_LOG DL25. The sections below record the earlier "Zero Interface" decisions for history.
+> **Current system (2026-11-28): "Soft UI Evolution"**. The tokens live in `app/styles.css` `:root`, and the source is saved at `docs/reference/design-soft-ui-evolution.md`. Soft base `#F6F9FC`, white cards with soft layered shadows, charcoal ink `#1F2933`, soft blue `#87CEEB` CTAs with `#0F2A3A` text, `#1F6F99` for links and active text, pink `#FFB6C1` for AI identity, green `#90EE90` for switches, system font and JetBrains Mono, 10px buttons, 12px cards, 20px chips, blue inset tab underline. See DECISION_LOG DL26 (it replaced the short-lived Zapier Warm system, DL25).
 
 **Source:** `design.md` ("Zero Interface", version alpha). It was supplied in chat on 2026-11-24 and saved verbatim as [reference/design.md](reference/design.md) (that copy is never edited).
 **Status:** Derived from design.md. Conflicts are listed in §7. Items marked 🟡 use my proposed resolution until you decide otherwise.

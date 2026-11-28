@@ -1,21 +1,23 @@
 <title>Home Buying Decision Room</title>
 <meta name="description" content="A research and decision room for first-time homebuyers in Delhi NCR. All property data is simulated.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
-/* Tokens from docs/DESIGN_SYSTEM_PLAN.md (derived from "Zapier Warm Automation", 2026-11-28) */
+/* Tokens from docs/DESIGN_SYSTEM_PLAN.md (derived from "Soft UI Evolution", 2026-11-28) */
 :root {
-  --surface: #fffefb; --surface-muted: #eceae3; --surface-warm: #f7f4ec;   /* creme / light sand */
-  --ink: #201515; --ink-muted: #6f6b61; --border: #d6d1c4; --danger: #B3261E; /* preto quente; warm gray (darkened for AA text); sand borders */
-  --cta: #ff4f00; --cta-hover: #eb4900; --on-cta: #201515;               /* laranja: CTAs + active indicators; dark text = 5.4:1 */
-  --cta-text: #b83a00;                                                    /* orange for small text/links on creme (5.8:1) */
-  --tint-50: #f7f5ef; --tint-100: #eceae3; --tint-200: #c5c0b1;           /* sand family for selected / decision surfaces */
-  --chart-ink: #36342e;                                                   /* charcoal for chart marks */
-  --page: #fffefb; --card: #fffefb;                                       /* creme canvas, border-forward cards */
+  --surface: #FFFFFF; --surface-muted: #EDF2F7; --surface-warm: #FFF3F5;   /* white; soft grey-blue; soft pink tint (AI identity) */
+  --ink: #1F2933; --ink-muted: #5B6775; --border: #E3E9EF; --danger: #B3261E; /* charcoal, never pure black; AA secondary text */
+  --cta: #87CEEB; --cta-hover: #74C3E3; --on-cta: #0F2A3A;               /* soft blue fill, dark text = 9:1 */
+  --cta-text: #1F6F99;                                                    /* soft blue darkened for links / active text (5.5:1) */
+  --pink: #FFB6C1; --pink-ink: #B23A5A; --green: #90EE90; --green-ink: #2F7D3A;
+  --warn-tint: #FFF6E8;                                                   /* soft amber tint for issue notes (kept apart from AI pink) */
+  --tint-50: #F2F9FD; --tint-100: #E4F3FA; --tint-200: #BFE3F3;           /* soft blue tints: selected / decision surfaces */
+  --chart-ink: #2B5876;
+  --page: #F6F9FC; --card: #FFFFFF;                                       /* soft base so card shadows read as depth */
   --s-verified: #2E7D5B; --s-sourced: #4A6A8A; --s-conflicting: #B26A00; --s-estimated: #2E7A7A;
   --s-assumption: #7A6A55; --s-unknown: #6B6B6B; --s-not_assessed: #6B6B6B;
-  --r: 12px; --r-sm: 4px; --r-md: 8px; --pill: 9999px;
-  --shadow: 0 1px 2px rgba(32,21,21,0.04); --shadow-lift: 0 4px 14px rgba(32,21,21,0.08);
-  --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --r: 12px; --r-sm: 10px; --r-md: 20px; --r-lg: 30px; --pill: 9999px;
+  --shadow: 0 2px 12px rgba(31,41,51,0.06), 0 1px 2px rgba(31,41,51,0.04); --shadow-lift: 0 8px 24px rgba(31,41,51,0.10);
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --ease: cubic-bezier(.2,.7,.2,1);
 }
@@ -77,22 +79,22 @@ h3.h { font-size: 1.0625rem; font-weight: 600; line-height: 1.35; }
 .link { font-size: .875rem; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border); }
 
 /* ---------- Buttons, chips, inputs ---------- */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: 13px 22px; white-space: nowrap; border-radius: var(--pill); font-weight: 600; font-size: .9375rem; transition: transform .2s var(--ease), box-shadow .2s var(--ease), background .2s var(--ease), filter .2s var(--ease); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: 13px 20px; white-space: nowrap; border-radius: var(--r-sm); font-weight: 600; font-size: .9375rem; transition: transform .2s var(--ease), box-shadow .2s var(--ease), background .2s var(--ease), filter .2s var(--ease); }
 .btn.primary { background: var(--cta); color: var(--on-cta); }
 .btn.primary:hover { background: var(--cta-hover); box-shadow: var(--shadow-lift); }
 .btn.primary:active, .btn.ghost:active { transform: translateY(1px); }
-.btn.ghost { border: 1.5px solid var(--tint-200); color: var(--ink); }
+.btn.ghost { border: 1.5px solid var(--border); color: var(--ink); background: var(--card); }
 .btn.ghost:hover { background: var(--surface-muted); }
 .btn.block { width: 100%; }
 .btn.sm { padding: 8px 16px; font-size: .875rem; }
-.chip { display: inline-flex; align-items: center; gap: .375rem; padding: 6px 12px; border: 1px solid var(--tint-200); border-radius: var(--pill); font-size: .875rem; font-weight: 500; background: var(--card); transition: background .2s var(--ease); white-space: nowrap; }
-.chip.on { background: var(--ink); color: var(--page); border-color: var(--ink); }
+.chip { display: inline-flex; align-items: center; gap: .375rem; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--r-md); font-size: .875rem; font-weight: 500; background: var(--card); transition: background .2s var(--ease); white-space: nowrap; }
+.chip.on { background: var(--cta); color: var(--on-cta); border-color: var(--cta); }
 .chip.assumed { border-style: dashed; color: var(--s-assumption); }
 .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
 .hscroll { display: flex; gap: .5rem; overflow-x: auto; scrollbar-width: none; margin: 0 -1.25rem; padding: 0 1.25rem; }
 .hscroll::-webkit-scrollbar { display: none; }
 label.lbl { display: block; font-size: .875rem; font-weight: 500; margin-bottom: .375rem; }
-.input { width: 100%; padding: 12px 14px; border: 1px solid var(--tint-200); border-radius: var(--r-md); background: var(--card); outline: none; }
+.input { width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--card); outline: none; }
 .input:focus-visible, .btn:focus-visible, .chip:focus-visible, .iconbtn:focus-visible, a:focus-visible, .card:focus-visible { outline: 2px solid var(--cta); outline-offset: 2px; }
 textarea.input { resize: none; min-height: 116px; line-height: 1.5; }
 .field { margin-top: 1.25rem; }
@@ -102,9 +104,9 @@ textarea.input { resize: none; min-height: 116px; line-height: 1.5; }
 a.card, .card.tap { display: block; text-decoration: none; color: inherit; cursor: pointer; }
 .card.tap:hover { box-shadow: var(--shadow-lift); }
 .card + .card { margin-top: .75rem; }
-.rs-card.warm { background: #FBF8F1; border-color: #EDE5D3; box-shadow: none; } /* property page research summary: very light warm, from surface-warm */
+.rs-card.warm { background: var(--surface-warm); border-color: #F6D3DA; box-shadow: none; } /* property page research summary: very light warm, from surface-warm */
 .rs-card .cite { background: var(--card); }
-.warm { background: var(--card); border-color: #E2D7BF; box-shadow: inset 3px 0 0 #D9CDB3, var(--shadow); } /* AI/insight card: white surface, warm accent edge */
+.warm { background: var(--card); border-color: #F6D3DA; box-shadow: inset 3px 0 0 var(--pink), var(--shadow); } /* AI/insight card: white surface, warm accent edge */
 .pcard { padding: 0; overflow: hidden; touch-action: pan-y; user-select: none; position: relative; z-index: 1; }
 .pcard .body { padding: 1rem 1rem 1.125rem; display: grid; gap: .75rem; }
 .pcard .art { height: 140px; border-bottom: 1px solid var(--border); }
@@ -112,19 +114,19 @@ a.card, .card.tap { display: block; text-decoration: none; color: inherit; curso
 .pcard .cfg { margin-top: -.5rem; }
 .pcard .research { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding-top: .75rem; border-top: 1px solid var(--border); }
 .pcard .reasons { margin-top: 0; }
-.issue { display: flex; align-items: center; gap: .5rem; padding: .5rem .625rem; border-radius: 6px; background: var(--surface-warm); font-size: .8125rem; color: var(--ink); }
+.issue { display: flex; align-items: center; gap: .5rem; padding: .5rem .625rem; border-radius: var(--r-sm); background: var(--warn-tint); font-size: .8125rem; color: var(--ink); }
 .issue > .i { color: var(--s-conflicting); }
 .issue .t { flex: 1; min-width: 0; }
-.issue .more { font-weight: 600; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #D9CDB3; cursor: pointer; }
+.issue .more { font-weight: 600; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #E8C88E; cursor: pointer; }
 .home-list > * + * { margin-top: 1.25rem; }
 .recent { display: flex; gap: .75rem; align-items: flex-start; padding: .75rem 0; border-bottom: 1px solid var(--border); cursor: pointer; }
 .recent:last-child { border-bottom: 0; }
 .insight-ai { display: flex; gap: .75rem; align-items: flex-start; }
-.ai-strip { display: flex; align-items: center; gap: .625rem; padding: .625rem .625rem .625rem .75rem; border-radius: var(--r); background: var(--surface-warm); border: 1px solid #E9E2D2; }
+.ai-strip { display: flex; align-items: center; gap: .625rem; padding: .625rem .625rem .625rem .75rem; border-radius: var(--r); background: var(--surface-warm); border: 1px solid #F6D3DA; }
 .ai-strip p { flex: 1; min-width: 0; font-size: .875rem; line-height: 1.45; }
-.ai-tag { display: inline-flex; align-items: center; gap: 3px; padding: 2px 6px; border-radius: 4px; background: var(--ink); color: var(--page); font-size: .6875rem; font-weight: 600; letter-spacing: .04em; flex: none; align-self: flex-start; margin-top: 1px; }
+.ai-tag { display: inline-flex; align-items: center; gap: 3px; padding: 2px 6px; border-radius: 4px; background: var(--pink); color: #3D1520; font-size: .6875rem; font-weight: 600; letter-spacing: .04em; flex: none; align-self: flex-start; margin-top: 1px; }
 .ai-tag .i { width: 11px; height: 11px; }
-.ai-more { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--card); border: 1px solid #E9E2D2; color: var(--cta-text); flex: none; }
+.ai-more { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--card); border: 1px solid #F6D3DA; color: var(--cta-text); flex: none; }
 /* Notifications: grouped, tinted, read/unread distinct */
 /* Notifications screen keeps a white page; accents stay on items only */
 .ngroup { margin-top: 1.5rem; border-radius: var(--r); overflow: hidden; border: 1px solid var(--border); background: var(--card); box-shadow: var(--shadow); }
@@ -141,7 +143,7 @@ a.card, .card.tap { display: block; text-decoration: none; color: inherit; curso
 .nic.reminder { background: var(--tint-100); color: var(--cta-text); }
 .notif .kindl { font-size: .6875rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
 .kindl.k-finding { color: var(--s-conflicting); } .kindl.k-update { color: var(--cta-text); } .kindl.k-reminder { color: var(--cta-text); } .kindl.k-activity { color: var(--ink-muted); }
-.insight-ai .mark { width: 32px; height: 32px; border-radius: var(--r); background: var(--surface); border: 1px solid #E9E2D2; display: grid; place-items: center; flex: none; color: var(--cta-text); }
+.insight-ai .mark { width: 32px; height: 32px; border-radius: var(--r); background: var(--surface); border: 1px solid #F6D3DA; display: grid; place-items: center; flex: none; color: var(--cta-text); }
 /* Notifications */
 .notif { display: flex; gap: .75rem; align-items: flex-start; padding: .875rem 0; border-bottom: 1px solid var(--border); }
 .notif:last-child { border-bottom: 0; }
@@ -149,8 +151,8 @@ a.card, .card.tap { display: block; text-decoration: none; color: inherit; curso
 .notif:not(.un) .small { color: var(--ink-muted); }
 .nic { width: 32px; height: 32px; border-radius: var(--r); display: grid; place-items: center; flex: none; background: var(--surface-muted); color: var(--ink-muted); position: relative; }
 .notif.un .nic::after { content: ""; position: absolute; top: -2px; right: -2px; width: 8px; height: 8px; border-radius: 50%; background: var(--cta); border: 2px solid var(--surface); }
-.nic.conflict, .nic.missing { background: var(--surface-warm); color: var(--s-conflicting); }
-.nic.infra { background: var(--surface-warm); color: var(--cta-text); }
+.nic.conflict, .nic.missing { background: var(--warn-tint); color: var(--s-conflicting); }
+.nic.infra { background: var(--tint-100); color: var(--cta-text); }
 .nacts { display: flex; gap: 1rem; margin-top: .375rem; font-size: .8125rem; }
 /* Insights */
 .kf { color: var(--cta-text); font-weight: 600; }
@@ -199,7 +201,7 @@ section.ins { margin-top: 2.5rem; }
 .legend-row { display: flex; gap: .75rem; flex-wrap: wrap; font-size: .75rem; color: var(--ink-muted); margin-top: .75rem; }
 .legend-row i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
 .near { display: flex; align-items: center; gap: .75rem; padding: .625rem .5rem; margin: 0 -.5rem; border-radius: 6px; cursor: pointer; font-size: .9375rem; }
-.near.sel { background: var(--surface-warm); }
+.near.sel { background: var(--tint-100); }
 .near .d { margin-left: auto; font-family: var(--mono); font-size: .8125rem; }
 .near .dot2 { width: 10px; height: 10px; border-radius: 50%; flex: none; }
 .price { font-family: var(--mono); font-size: 1rem; font-weight: 600; white-space: nowrap; }
@@ -224,8 +226,8 @@ section.ins { margin-top: 2.5rem; }
 .evi.High .ring { background: var(--s-verified); border-color: var(--s-verified); }
 .evi.Medium .ring { background: linear-gradient(90deg, var(--s-sourced) 50%, transparent 50%); border-color: var(--s-sourced); }
 .evi.Low .ring { border-color: var(--s-unknown); border-style: dashed; }
-.act { display: inline-flex; align-items: center; gap: .375rem; padding: 6px 12px; border-radius: var(--pill); font-size: .8125rem; font-weight: 600; background: var(--cta); color: var(--on-cta); }
-.act.investigate { background: var(--surface-warm); color: var(--ink); border: 1px solid #E2D7BF; }
+.act { display: inline-flex; align-items: center; gap: .375rem; padding: 6px 12px; border-radius: var(--r-sm); font-size: .8125rem; font-weight: 600; background: var(--cta); color: var(--on-cta); }
+.act.investigate { background: var(--warn-tint); color: var(--ink); border: 1px solid #F3DDB4; }
 .act.shortlist { background: var(--card); color: var(--ink); border: 1.5px solid var(--border); }
 .act.walk { background: var(--card); color: var(--ink-muted); border: 1.5px dashed var(--border); }
 
@@ -241,7 +243,7 @@ section.ins { margin-top: 2.5rem; }
 .card.tap.attn { display: flex; gap: .75rem; align-items: center; padding: .875rem; }
 .attn .xs { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 a { color: inherit; }
-.attn .ic { width: 32px; height: 32px; border-radius: var(--r); display: grid; place-items: center; background: var(--surface); flex: none; color: var(--s-conflicting); border: 1px solid #E9E2D2; }
+.attn .ic { width: 32px; height: 32px; border-radius: var(--r); display: grid; place-items: center; background: var(--surface); flex: none; color: var(--s-conflicting); border: 1px solid #F6D3DA; }
 .empty { text-align: center; padding: 2rem 1rem; }
 .empty .ic { width: 48px; height: 48px; margin: 0 auto .75rem; border-radius: 50%; background: var(--tint-100); color: var(--cta-text); display: grid; place-items: center; }
 
@@ -266,9 +268,9 @@ a { color: inherit; }
 .stages i.now { background: var(--s-sourced); }
 .stage-labels { display: grid; grid-template-columns: repeat(6, 1fr); font-size: .625rem; color: var(--ink-muted); line-height: 1.2; gap: 3px; }
 .qlist { counter-reset: q; display: grid; gap: .5rem; }
-.qlist li { list-style: none; padding: .75rem; border-radius: var(--r); background: var(--card); border: 1px solid #E9E2D2; font-size: .9375rem; display: flex; gap: .625rem; }
+.qlist li { list-style: none; padding: .75rem; border-radius: var(--r); background: var(--card); border: 1px solid #F6D3DA; font-size: .9375rem; display: flex; gap: .625rem; }
 .qlist li::before { counter-increment: q; content: counter(q); font-family: var(--mono); font-size: .75rem; color: var(--ink-muted); margin-top: 2px; }
-.cite { display: inline-flex; align-items: center; gap: 3px; font-family: var(--mono); font-size: .6875rem; padding: 1px 6px; border-radius: 4px; background: var(--surface); border: 1px solid #E2D7BF; color: var(--ink-muted); vertical-align: 1px; cursor: pointer; }
+.cite { display: inline-flex; align-items: center; gap: 3px; font-family: var(--mono); font-size: .6875rem; padding: 1px 6px; border-radius: 4px; background: var(--surface); border: 1px solid #F6D3DA; color: var(--ink-muted); vertical-align: 1px; cursor: pointer; }
 .sticky-cta { position: absolute; z-index: 100; left: 0; right: 0; bottom: 0; padding: .75rem 1.25rem 1rem; background: var(--card); border-top: 1px solid var(--border); display: flex; gap: .5rem; }
 .breakdown { display: grid; gap: .625rem; margin-top: .75rem; }
 .bk { display: grid; grid-template-columns: 1fr 64px; gap: .25rem .75rem; align-items: center; font-size: .875rem; }
@@ -285,9 +287,9 @@ a { color: inherit; }
 .cmp .best { font-weight: 600; }
 
 /* ---------- Sheets, toasts, overlays ---------- */
-.scrim { position: absolute; inset: 0; z-index: 200; background: rgba(32,21,21,.36); opacity: 0; transition: opacity .25s var(--ease); }
+.scrim { position: absolute; inset: 0; z-index: 200; background: rgba(31,41,51,.32); opacity: 0; transition: opacity .25s var(--ease); }
 .scrim.in { opacity: 1; }
-.sheet { position: absolute; z-index: 300; left: 0; right: 0; bottom: 0; max-height: 88%; display: flex; flex-direction: column; background: var(--card); border-radius: var(--r) var(--r) 0 0; box-shadow: var(--shadow-lift); transform: translateY(100%); transition: transform .3s var(--ease); }
+.sheet { position: absolute; z-index: 300; left: 0; right: 0; bottom: 0; max-height: 88%; display: flex; flex-direction: column; background: var(--card); border-radius: var(--r-md) var(--r-md) 0 0; box-shadow: var(--shadow-lift); transform: translateY(100%); transition: transform .3s var(--ease); }
 .sheet.in { transform: translateY(0); }
 .sheet .grab { width: 36px; height: 4px; border-radius: 2px; background: var(--border); margin: .5rem auto 0; }
 .sheet .sh-h { display: flex; align-items: center; gap: .5rem; padding: .75rem 1.25rem; }
@@ -309,7 +311,7 @@ a { color: inherit; }
 @keyframes enter { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 .fade { animation: fade .2s var(--ease) both; }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-.skel { border-radius: var(--r); background: linear-gradient(90deg, var(--surface-muted) 0%, #f6f4ee 50%, var(--surface-muted) 100%); background-size: 200% 100%; animation: shimmer 1.2s linear infinite; }
+.skel { border-radius: var(--r); background: linear-gradient(90deg, var(--surface-muted) 0%, #F7FAFC 50%, var(--surface-muted) 100%); background-size: 200% 100%; animation: shimmer 1.2s linear infinite; }
 @keyframes shimmer { to { background-position: -200% 0; } }
 .pipeline li { list-style: none; display: flex; gap: .75rem; align-items: center; padding: .5rem 0; color: var(--ink-muted); opacity: .4; transition: opacity .3s var(--ease); }
 .pipeline li.done { opacity: 1; color: var(--ink); }
@@ -348,12 +350,12 @@ a { color: inherit; }
 .stage-pill.adv { background: var(--tint-100); color: var(--cta-text); }
 
 /* ---------- Profile & settings ---------- */
-.avatar { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--page); font-size: .75rem; font-weight: 600; letter-spacing: .02em; flex: none; margin-left: .25rem; transition: box-shadow .2s var(--ease); }
+.avatar { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--cta); color: var(--on-cta); font-size: .75rem; font-weight: 600; letter-spacing: .02em; flex: none; margin-left: .25rem; transition: box-shadow .2s var(--ease); }
 .avatar:hover { box-shadow: 0 0 0 3px var(--tint-200); }
 .avatar.guest { background: var(--card); color: var(--cta-text); border: 1.5px solid var(--tint-200); }
 .avatar.lg { width: 56px; height: 56px; font-size: 1.125rem; margin: 0; }
 .pcard-acct { display: flex; align-items: center; gap: 1rem; padding-top: .5rem; }
-.lgroup { border: 1px solid var(--border); border-radius: var(--r); background: var(--card); overflow: hidden; }
+.lgroup { border: 1px solid var(--border); border-radius: var(--r); background: var(--card); overflow: hidden; box-shadow: var(--shadow); }
 .li { display: flex; align-items: center; gap: .875rem; width: 100%; padding: .875rem 1rem; text-align: left; border-bottom: 1px solid var(--border); transition: background .2s var(--ease); }
 .li:last-child { border-bottom: 0; }
 button.li:not([disabled]):hover { background: var(--tint-50); }
@@ -363,44 +365,45 @@ button.li:not([disabled]):hover { background: var(--tint-50); }
 .li-t .xs, .li-t .small { font-weight: 400; }
 .switch { width: 40px; height: 24px; border-radius: 12px; background: var(--border); position: relative; flex: none; transition: background .2s var(--ease); cursor: pointer; }
 .switch i { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,.2); transition: transform .2s var(--ease); }
-.switch.on { background: var(--cta); }
-.switch.on i { transform: translateX(16px); }
+.switch.on { background: var(--green); }
+.switch.on i { transform: translateX(16px); background: var(--green-ink); }
 .radio { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--border); flex: none; position: relative; }
 .radio.on { border-color: var(--cta); }
 .radio.on::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--cta); }
 
 /* ---------- Dark theme (Profile > Appearance). Light remains the default. ---------- */
 :root[data-theme="dark"] {
-  --page: #201515; --card: #2a2220; --surface: #fffefb; --ink: #fffefb; --ink-muted: #c5c0b1; --border: #4a4440;
-  --surface-muted: #36342e; --surface-warm: #2f2824; --tint-50: #2a2220; --tint-100: #36342e; --tint-200: #5a5550;
-  --cta: #ff4f00; --cta-hover: #ff6a26; --on-cta: #201515; --cta-text: #ff8a4d; --chart-ink: #eceae3;
-  --shadow: 0 2px 8px rgba(0,0,0,.35); --shadow-lift: 0 4px 14px rgba(0,0,0,.45); color-scheme: dark;
+  --page: #12161C; --card: #1A2028; --surface: #FFFFFF; --ink: #E8EDF2; --ink-muted: #A3AEBB; --border: #2A323C;
+  --surface-muted: #222A33; --surface-warm: #2A1F25; --warn-tint: #2B2418; --tint-50: #18202A; --tint-100: #1E2A35; --tint-200: #2E4556;
+  --cta: #87CEEB; --cta-hover: #9AD7F0; --on-cta: #0F2A3A; --cta-text: #9ED8F0; --chart-ink: #9ED8F0; --pink: #FFB6C1; --green-ink: #0F2A16;
+  --shadow: 0 2px 10px rgba(0,0,0,.35); --shadow-lift: 0 8px 24px rgba(0,0,0,.45); color-scheme: dark;
 }
 
+
 :root[data-theme="dark"], :root[data-theme="dark"] body { background: var(--page); }
-:root[data-theme="dark"] .device { border-color: #120c0c; background: var(--page); }
-:root[data-theme="dark"] .toast { background: #36342e; color: var(--ink); }
+:root[data-theme="dark"] .device { border-color: #0A0D11; background: var(--page); }
+:root[data-theme="dark"] .toast { background: #222A33; color: var(--ink); }
 :root[data-theme="dark"] .toast button { color: var(--ink); }
 :root[data-theme="dark"] .warm, :root[data-theme="dark"] .ai-strip, :root[data-theme="dark"] .qlist li, :root[data-theme="dark"] .cite, :root[data-theme="dark"] .ai-more, :root[data-theme="dark"] .act.investigate, :root[data-theme="dark"] .rs-card.warm { border-color: var(--border); }
-:root[data-theme="dark"] .warm { box-shadow: inset 3px 0 0 #4A4335, var(--shadow); }
+:root[data-theme="dark"] .warm { box-shadow: inset 3px 0 0 #8A4A5A, var(--shadow); }
 :root[data-theme="dark"] .rs-card.warm { background: var(--surface-warm); box-shadow: none; }
 :root[data-theme="dark"] .cite, :root[data-theme="dark"] .attn .ic, :root[data-theme="dark"] .insight-ai .mark { background: var(--card); }
 :root[data-theme="dark"] .chart text { fill: var(--ink-muted); }
-:root[data-theme="dark"] .chart [fill="#36342e"] { fill: var(--chart-ink); }
-:root[data-theme="dark"] .chart [stroke="#36342e"] { stroke: var(--chart-ink); }
-:root[data-theme="dark"] .chart [fill="#fffefb"] { fill: var(--card); }
-:root[data-theme="dark"] .chart line[stroke="#e4e0d5"] { stroke: var(--border); }
+:root[data-theme="dark"] .chart [fill="#2B5876"] { fill: var(--chart-ink); }
+:root[data-theme="dark"] .chart [stroke="#2B5876"] { stroke: var(--chart-ink); }
+:root[data-theme="dark"] .chart [fill="#FFFFFF"] { fill: var(--card); }
+:root[data-theme="dark"] .chart line[stroke="#E3E9EF"] { stroke: var(--border); }
 :root[data-theme="dark"] .dot, :root[data-theme="dark"] .notif.un .nic::after { border-color: var(--page); }
-:root[data-theme="dark"] .skel { background: linear-gradient(90deg, #2a2220 0%, #36342e 50%, #2a2220 100%); background-size: 200% 100%; }
+:root[data-theme="dark"] .skel { background: linear-gradient(90deg, #1A2028 0%, #222A33 50%, #1A2028 100%); background-size: 200% 100%; }
 :root[data-theme="dark"] .fit .bars i { border-color: var(--ink); }
 :root[data-theme="dark"] .fit .bars i.f { background: var(--ink); }
 :root[data-theme="dark"] .stages i.done { background: var(--ink); }
 :root[data-theme="dark"] .bk .bar i { background: var(--chart-ink); }
-:root[data-theme="dark"] .cmp tr.diff td:not(:first-child) { background: rgba(255,79,0,.10); }
+:root[data-theme="dark"] .cmp tr.diff td:not(:first-child) { background: rgba(135,206,235,.10); }
 :root[data-theme="dark"] .rail h1, :root[data-theme="dark"] .rail { color: var(--ink); }
 :root[data-theme="dark"] .nav .badge { background: var(--cta); color: var(--on-cta); }
 
-/* Display headline: Inter 700, tight (Degular Display substitute) */
+/* Display headline: system UI 700, tight tracking */
 .ob h1.h { line-height: .95; letter-spacing: -.035em; }
 .rail h1 { line-height: .95; }
 
@@ -1186,30 +1189,30 @@ DR.STATUS = {
   function rect(x, y, w, h, f, o) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + f + '"' + (o != null ? ' opacity="' + o + '"' : '') + '/>'; }
   function art(p, h, small) {
     var W = 390, s = p.hue * 37 + 11, out = '';
-    var sky = ['#F5F1E8', '#F0F0F0', '#F3F0EA'][p.hue % 3], facade = ['#E8E1D3', '#DCD6CB', '#E6DDD0', '#D9DED8'];
+    var sky = ['#EAF6FC', '#F2F6FA', '#FFF3F5'][p.hue % 3], facade = ['#E3EBF2', '#D6E2EC', '#E9EEF3', '#DCE8E4'];
     out += rect(0, 0, W, h, sky);
-    out += '<circle cx="' + (300 + (s % 50)) + '" cy="' + (h * 0.22) + '" r="' + (h * 0.09) + '" fill="#fffefb" opacity=".9"/>';
+    out += '<circle cx="' + (300 + (s % 50)) + '" cy="' + (h * 0.22) + '" r="' + (h * 0.09) + '" fill="#FFFFFF" opacity=".9"/>';
     if (p.type === 'Villa') {
       [[70, 0], [205, 1]].forEach(function (v) {
         var x = v[0], y = h * 0.42, w = 120, hh = h * 0.46;
         out += '<path d="M' + (x - 8) + ' ' + y + 'L' + (x + w / 2) + ' ' + (y - h * 0.18) + 'L' + (x + w + 8) + ' ' + y + 'Z" fill="#7A6A55" opacity=".55"/>' + rect(x, y, w, hh, facade[v[1]]);
-        out += rect(x + 16, y + 14, 26, 22, '#36342e', 0.22) + rect(x + w - 42, y + 14, 26, 22, '#36342e', 0.22) + rect(x + w / 2 - 12, y + hh - 34, 24, 34, '#7A6A55', 0.5);
+        out += rect(x + 16, y + 14, 26, 22, '#2B5876', 0.22) + rect(x + w - 42, y + 14, 26, 22, '#2B5876', 0.22) + rect(x + w / 2 - 12, y + hh - 34, 24, 34, '#7A6A55', 0.5);
       });
     } else {
       var n = 2 + (p.hue % 2);
       for (var t = 0; t < n; t++) {
         var w = 96 + (s * (t + 1)) % 34, x = 24 + t * (W - 48) / n + (s * (t + 2)) % 18, ht = h * 0.5 + (s * (t + 3)) % Math.round(h * 0.34), y = h - ht - 12;
-        out += rect(x, y, w, ht, facade[(t + p.hue) % 4]) + rect(x - 4, y - 6, w + 8, 6, '#C9C2B4');
+        out += rect(x, y, w, ht, facade[(t + p.hue) % 4]) + rect(x - 4, y - 6, w + 8, 6, '#C3D3E0');
         for (var fy = y + 8; fy < h - 26; fy += 15) {
-          for (var c = x + 8; c < x + w - 14; c += 17) out += rect(c, fy, 11, 8, '#36342e', 0.16);
-          out += rect(x + 4, fy + 10, w - 8, 2, '#fffefb', 0.85);
+          for (var c = x + 8; c < x + w - 14; c += 17) out += rect(c, fy, 11, 8, '#2B5876', 0.16);
+          out += rect(x + 4, fy + 10, w - 8, 2, '#FFFFFF', 0.85);
         }
       }
     }
     for (var k = 0; k < 7; k++) { var tx = 12 + k * 58 + (s * k) % 20, tr = 10 + (s * (k + 1)) % 8; out += rect(tx - 1.5, h - 14 - tr * 0.6, 3, tr, '#7A6A55', 0.5) + '<circle cx="' + tx + '" cy="' + (h - 14 - tr) + '" r="' + tr + '" fill="#2E7D5B" opacity=".28"/>'; }
-    out += rect(0, h - 12, W, 12, '#e4e0d5');
+    out += rect(0, h - 12, W, 12, '#E3E9EF');
     var label = small ? 'Sample' : 'Sample image · not this property';
-    out += rect(8, 8, small ? 46 : 168, 18, '#fffefb', 0.92) + '<text x="' + (small ? 31 : 92) + '" y="21" text-anchor="middle" font-size="' + (small ? 10 : 10.5) + '" fill="#6f6b61" font-family="system-ui,-apple-system,sans-serif">' + label + '</text>';
+    out += rect(8, 8, small ? 46 : 168, 18, '#FFFFFF', 0.92) + '<text x="' + (small ? 31 : 92) + '" y="21" text-anchor="middle" font-size="' + (small ? 10 : 10.5) + '" fill="#5B6775" font-family="system-ui,-apple-system,sans-serif">' + label + '</text>';
     return '<svg viewBox="0 0 ' + W + ' ' + h + '" preserveAspectRatio="xMinYMid slice" width="100%" height="100%" role="img" aria-label="Sample illustration of a residential building, not a photo of this property">' + out + '</svg>';
   }
 
@@ -1561,7 +1564,7 @@ DR.STATUS = {
   };
 
   /* ---------------- Insights: research & decision intelligence (visual) ---------------- */
-  var SC = { verified: '#2E7D5B', sourced: '#4A6A8A', conflicting: '#B26A00', estimated: '#2E7A7A', assumption: '#7A6A55', unknown: '#C8C8C8', not_assessed: '#e4e0d5' };
+  var SC = { verified: '#2E7D5B', sourced: '#4A6A8A', conflicting: '#B26A00', estimated: '#2E7A7A', assumption: '#7A6A55', unknown: '#C8C8C8', not_assessed: '#E3E9EF' };
   function secHead(icon, title, sub) { return '<div class="ins-h"><span class="mark">' + ic(icon, 'sm') + '</span><div><h3 class="h">' + title + '</h3>' + (sub ? '<div class="xs muted">' + sub + '</div>' : '') + '</div></div>'; }
   function diffText(c) {
     var a = c.sources[0].value, b = c.sources[1].value, na = parseFloat(String(a).replace(/[₹,L ]/g, '')), nb = parseFloat(String(b).replace(/[₹,L ]/g, ''));
@@ -1595,10 +1598,10 @@ DR.STATUS = {
     var rh = 24, H = devs.length * rh + 30, x0 = 150, W = 180, svg = '<svg viewBox="0 0 340 ' + H + '" class="chart" role="img" aria-label="Stage reached by each tracked development">';
     devs.forEach(function (d, i) {
       var y = 8 + i * rh, idx = DR.STAGES.indexOf(devStage(d));
-      svg += '<text x="0" y="' + (y + 11) + '" font-size="10.5" fill="#201515" font-family="system-ui,sans-serif">' + esc(d.name.length > 24 ? d.name.slice(0, 23) + '…' : d.name) + '</text>';
-      for (var s = 0; s < 6; s++) svg += '<rect x="' + (x0 + s * (W / 6)) + '" y="' + (y + 3) + '" width="' + (W / 6 - 3) + '" height="10" rx="2" fill="' + (s <= idx ? '#36342e' : '#e4e0d5') + '"' + (s <= idx && idx < 3 ? ' opacity=".45"' : '') + '/>';
+      svg += '<text x="0" y="' + (y + 11) + '" font-size="10.5" fill="#1F2933" font-family="system-ui,sans-serif">' + esc(d.name.length > 24 ? d.name.slice(0, 23) + '…' : d.name) + '</text>';
+      for (var s = 0; s < 6; s++) svg += '<rect x="' + (x0 + s * (W / 6)) + '" y="' + (y + 3) + '" width="' + (W / 6 - 3) + '" height="10" rx="2" fill="' + (s <= idx ? '#2B5876' : '#E3E9EF') + '"' + (s <= idx && idx < 3 ? ' opacity=".45"' : '') + '/>';
     });
-    ['Prop.', 'Ann.', 'Appr.', 'Fund.', 'Build', 'Open'].forEach(function (l, s) { svg += '<text x="' + (x0 + s * (W / 6) + (W / 12) - 1.5) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="8.5" fill="#6f6b61" font-family="system-ui,sans-serif">' + l + '</text>'; });
+    ['Prop.', 'Ann.', 'Appr.', 'Fund.', 'Build', 'Open'].forEach(function (l, s) { svg += '<text x="' + (x0 + s * (W / 6) + (W / 12) - 1.5) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="8.5" fill="#5B6775" font-family="system-ui,sans-serif">' + l + '</text>'; });
     return svg + '</svg>';
   }
   function statBox(v, l, tone) { return '<div class="stat"><b class="' + (tone || '') + '">' + v + '</b><span>' + l + '</span></div>'; }
@@ -1653,16 +1656,16 @@ DR.STATUS = {
         var mx = Math.max(prof.budgetMax, Math.max.apply(null, S.map(function (r) { return E.costs(r.p).total; }))) + 3, mn = Math.min.apply(null, S.map(function (r) { return r.p.price; })) - 12;
         var X = function (v) { return 110 + (v - mn) / (mx - mn) * 220; }, rh = 30, Hc = S.length * rh + 30;
         var svg = '<svg viewBox="0 0 340 ' + Hc + '" class="chart" role="img" aria-label="Quoted price and estimated all-in cost against your budget">';
-        S.forEach(function (r, i) { var y = 8 + i * rh, c = E.costs(r.p); svg += '<text x="0" y="' + (y + 13) + '" font-size="11" fill="#201515" font-family="system-ui,sans-serif">' + esc(NM(r.p).split(' ')[0]) + '</text><rect x="110" y="' + (y + 3) + '" width="' + (X(c.total) - 110) + '" height="14" rx="3" fill="#36342e" opacity=".22"/><rect x="110" y="' + (y + 3) + '" width="' + (X(r.p.price) - 110) + '" height="14" rx="3" fill="#36342e"/><text x="' + (X(c.total) + 4) + '" y="' + (y + 14) + '" font-size="10" fill="#6f6b61" font-family="ui-monospace,monospace">' + c.total + '</text>'; });
+        S.forEach(function (r, i) { var y = 8 + i * rh, c = E.costs(r.p); svg += '<text x="0" y="' + (y + 13) + '" font-size="11" fill="#1F2933" font-family="system-ui,sans-serif">' + esc(NM(r.p).split(' ')[0]) + '</text><rect x="110" y="' + (y + 3) + '" width="' + (X(c.total) - 110) + '" height="14" rx="3" fill="#2B5876" opacity=".22"/><rect x="110" y="' + (y + 3) + '" width="' + (X(r.p.price) - 110) + '" height="14" rx="3" fill="#2B5876"/><text x="' + (X(c.total) + 4) + '" y="' + (y + 14) + '" font-size="10" fill="#5B6775" font-family="ui-monospace,monospace">' + c.total + '</text>'; });
         svg += '<line x1="' + X(prof.budgetMax) + '" x2="' + X(prof.budgetMax) + '" y1="2" y2="' + (Hc - 18) + '" stroke="#B26A00" stroke-dasharray="3 3"/><text x="' + X(prof.budgetMax) + '" y="' + (Hc - 6) + '" text-anchor="middle" font-size="10" fill="#B26A00" font-family="system-ui,sans-serif">Budget ₹' + prof.budgetMax + ' L</text></svg>';
         var crits = prof.priorities.concat(isInv() ? ['demand', 'growth'] : ['budget']).filter(function (k, i, a) { return a.indexOf(k) === i && S[0].cr[k]; }).slice(0, 4);
         var cw = 230 / S.length, mH = crits.length * 34 + 30;
         var mtx = '<svg viewBox="0 0 340 ' + mH + '" class="chart" role="img" aria-label="Trade-off matrix: how each home scores on your priorities">';
-        S.forEach(function (r, j) { mtx += '<text x="' + (110 + cw * j + cw / 2) + '" y="12" text-anchor="middle" font-size="10" fill="#6f6b61" font-family="system-ui,sans-serif">' + esc(NM(r.p).split(' ')[0]) + '</text>'; });
+        S.forEach(function (r, j) { mtx += '<text x="' + (110 + cw * j + cw / 2) + '" y="12" text-anchor="middle" font-size="10" fill="#5B6775" font-family="system-ui,sans-serif">' + esc(NM(r.p).split(' ')[0]) + '</text>'; });
         crits.forEach(function (k, i) {
           var y = 34 + i * 34, best = S.slice().sort(function (a, b) { return (b.cr[k].s || 0) - (a.cr[k].s || 0); })[0];
-          mtx += '<text x="0" y="' + (y + 4) + '" font-size="11" fill="#201515" font-family="system-ui,sans-serif">' + DR.CRITERIA[k] + '</text><line x1="110" x2="340" y1="' + (y + 17) + '" y2="' + (y + 17) + '" stroke="#e4e0d5"/>';
-          S.forEach(function (r, j) { var s = r.cr[k].s, cx = 110 + cw * j + cw / 2; mtx += s == null ? '<circle cx="' + cx + '" cy="' + y + '" r="8" fill="none" stroke="#6B6B6B" stroke-dasharray="2 2"/>' : '<circle cx="' + cx + '" cy="' + y + '" r="' + (3 + s * 8) + '" fill="#36342e" opacity="' + (r === best ? 1 : 0.35) + '"/>'; });
+          mtx += '<text x="0" y="' + (y + 4) + '" font-size="11" fill="#1F2933" font-family="system-ui,sans-serif">' + DR.CRITERIA[k] + '</text><line x1="110" x2="340" y1="' + (y + 17) + '" y2="' + (y + 17) + '" stroke="#E3E9EF"/>';
+          S.forEach(function (r, j) { var s = r.cr[k].s, cx = 110 + cw * j + cw / 2; mtx += s == null ? '<circle cx="' + cx + '" cy="' + y + '" r="8" fill="none" stroke="#6B6B6B" stroke-dasharray="2 2"/>' : '<circle cx="' + cx + '" cy="' + y + '" r="' + (3 + s * 8) + '" fill="#2B5876" opacity="' + (r === best ? 1 : 0.35) + '"/>'; });
         });
         mtx += '</svg>';
         var leaders = crits.map(function (k) { var b = S.slice().sort(function (a, c) { return (c.cr[k].s || 0) - (a.cr[k].s || 0); })[0]; return '<b>' + esc(NM(b.p)) + '</b> leads on ' + DR.CRITERIA[k].toLowerCase(); });
@@ -1676,8 +1679,8 @@ DR.STATUS = {
       if (isInv()) {
         var Y = res.pass.slice().sort(function (a, b) { return ((E.rent(b.p) || {}).yield || -1) - ((E.rent(a.p) || {}).yield || -1); }).slice(0, 6), yH = Y.length * 26 + 34, yx = function (v) { return 110 + v / 6 * 215; };
         var ych = '<svg viewBox="0 0 340 ' + yH + '" class="chart" role="img" aria-label="Estimated gross rental yield range per home">';
-        Y.forEach(function (r, i) { var y = 14 + i * 26, x = E.rent(r.p); ych += '<text x="0" y="' + (y + 4) + '" font-size="11" fill="#201515" font-family="system-ui,sans-serif">' + esc(NM(r.p).split(' ')[0]) + '</text>' + (x ? '<line x1="' + yx(x.ylo) + '" x2="' + yx(x.yhi) + '" y1="' + y + '" y2="' + y + '" stroke="#36342e" stroke-width="6" stroke-linecap="round" opacity=".35"/><circle cx="' + yx(x.yield) + '" cy="' + y + '" r="5" fill="#36342e"/><text x="' + (yx(x.yhi) + 8) + '" y="' + (y + 4) + '" font-size="10" fill="#6f6b61" font-family="ui-monospace,monospace">' + x.yield + '%</text>' : '<text x="110" y="' + (y + 4) + '" font-size="10" fill="#6f6b61" font-family="system-ui,sans-serif">No rental evidence (unknown)</text>'); });
-        [0, 2, 4, 6].forEach(function (m) { ych += '<text x="' + yx(m) + '" y="' + (yH - 8) + '" text-anchor="middle" font-size="9" fill="#6f6b61" font-family="ui-monospace,monospace">' + m + '%</text>'; });
+        Y.forEach(function (r, i) { var y = 14 + i * 26, x = E.rent(r.p); ych += '<text x="0" y="' + (y + 4) + '" font-size="11" fill="#1F2933" font-family="system-ui,sans-serif">' + esc(NM(r.p).split(' ')[0]) + '</text>' + (x ? '<line x1="' + yx(x.ylo) + '" x2="' + yx(x.yhi) + '" y1="' + y + '" y2="' + y + '" stroke="#2B5876" stroke-width="6" stroke-linecap="round" opacity=".35"/><circle cx="' + yx(x.yield) + '" cy="' + y + '" r="5" fill="#2B5876"/><text x="' + (yx(x.yhi) + 8) + '" y="' + (y + 4) + '" font-size="10" fill="#5B6775" font-family="ui-monospace,monospace">' + x.yield + '%</text>' : '<text x="110" y="' + (y + 4) + '" font-size="10" fill="#5B6775" font-family="system-ui,sans-serif">No rental evidence (unknown)</text>'); });
+        [0, 2, 4, 6].forEach(function (m) { ych += '<text x="' + yx(m) + '" y="' + (yH - 8) + '" text-anchor="middle" font-size="9" fill="#5B6775" font-family="ui-monospace,monospace">' + m + '%</text>'; });
         ych += '</svg>';
         var topY = Y.filter(function (r) { return E.rent(r.p); })[0], ready = res.pass.filter(function (r) { return r.p.stage === 'Ready to move'; }).length;
         h += '<section class="ins sec" id="ins-loc">' + secHead('activity', 'Rental & demand', 'From simulated comparable listings · estimates, not returns') +
@@ -1688,15 +1691,15 @@ DR.STATUS = {
       var L = res.focus.slice(0, 5), cm = prof.commuteMax, ax = function (m) { return 110 + m / 75 * 225; }, lH = L.length * 26 + 34;
       var dots = '<svg viewBox="0 0 340 ' + lH + '" class="chart" role="img" aria-label="Peak commute minutes for each person, per home">';
       dots += '<rect x="' + ax(0) + '" y="0" width="' + (ax(cm) - ax(0)) + '" height="' + (lH - 26) + '" fill="#2E7D5B" opacity=".06"/><line x1="' + ax(cm) + '" x2="' + ax(cm) + '" y1="0" y2="' + (lH - 26) + '" stroke="#2E7D5B" stroke-dasharray="3 3"/>';
-      L.forEach(function (r, i) { var y = 14 + i * 26, a = r.p.commute.office1, b = r.p.commute.office2; dots += '<text x="0" y="' + (y + 4) + '" font-size="11" fill="#201515" font-family="system-ui,sans-serif">' + esc(NM(r.p).split(' ')[0]) + '</text><line x1="' + ax(Math.min(a, b)) + '" x2="' + ax(Math.max(a, b)) + '" y1="' + y + '" y2="' + y + '" stroke="#36342e" stroke-opacity=".35" stroke-width="2"/><circle cx="' + ax(a) + '" cy="' + y + '" r="5" fill="#36342e"/><circle cx="' + ax(b) + '" cy="' + y + '" r="5" fill="#fffefb" stroke="#36342e" stroke-width="2"/>'; });
-      [0, 15, 30, 45, 60, 75].forEach(function (m) { dots += '<text x="' + ax(m) + '" y="' + (lH - 8) + '" text-anchor="middle" font-size="9" fill="#6f6b61" font-family="ui-monospace,monospace">' + m + '</text>'; });
+      L.forEach(function (r, i) { var y = 14 + i * 26, a = r.p.commute.office1, b = r.p.commute.office2; dots += '<text x="0" y="' + (y + 4) + '" font-size="11" fill="#1F2933" font-family="system-ui,sans-serif">' + esc(NM(r.p).split(' ')[0]) + '</text><line x1="' + ax(Math.min(a, b)) + '" x2="' + ax(Math.max(a, b)) + '" y1="' + y + '" y2="' + y + '" stroke="#2B5876" stroke-opacity=".35" stroke-width="2"/><circle cx="' + ax(a) + '" cy="' + y + '" r="5" fill="#2B5876"/><circle cx="' + ax(b) + '" cy="' + y + '" r="5" fill="#FFFFFF" stroke="#2B5876" stroke-width="2"/>'; });
+      [0, 15, 30, 45, 60, 75].forEach(function (m) { dots += '<text x="' + ax(m) + '" y="' + (lH - 8) + '" text-anchor="middle" font-size="9" fill="#5B6775" font-family="ui-monospace,monospace">' + m + '</text>'; });
       dots += '</svg>';
       var balanced = L.slice().sort(function (a, b) { return Math.max(a.p.commute.office1, a.p.commute.office2) - Math.max(b.p.commute.office1, b.p.commute.office2); })[0];
       var nearSchool = L.filter(function (r) { return r.p.schools.some(function (s) { return s.km <= 1; }); }).length;
       var near = prof.places.map(function (pl) { return pl.label.split(' · ')[0]; });
       h += '<section class="ins sec" id="ins-loc">' + secHead('pin', 'Location intelligence', 'Commute and neighbourhood, from estimated and sourced data') +
         '<p class="finding"><b class="kf">' + esc(NM(balanced.p)) + '</b> gives the most balanced commute: neither of you travels more than ' + Math.max(balanced.p.commute.office1, balanced.p.commute.office2) + ' min at peak.</p>' +
-        '<div class="card" style="margin-top:.75rem"><div class="caps">Peak commute (minutes)</div>' + dots + '<div class="legend-row"><span><i style="background:#36342e"></i>' + esc(near[0]) + '</span><span><i style="background:#fffefb;border:2px solid #36342e;box-sizing:border-box"></i>' + esc(near[1]) + '</span><span><i style="background:#2E7D5B;opacity:.4;border-radius:2px"></i>Within your ' + cm + '-min limit</span></div></div>' +
+        '<div class="card" style="margin-top:.75rem"><div class="caps">Peak commute (minutes)</div>' + dots + '<div class="legend-row"><span><i style="background:#2B5876"></i>' + esc(near[0]) + '</span><span><i style="background:#FFFFFF;border:2px solid #2B5876;box-sizing:border-box"></i>' + esc(near[1]) + '</span><span><i style="background:#2E7D5B;opacity:.4;border-radius:2px"></i>Within your ' + cm + '-min limit</span></div></div>' +
         '<div class="stats" style="margin-top:.75rem">' + statBox(nearSchool + ' of ' + L.length, 'homes with a school within 1 km') + statBox(L.filter(function (r) { return r.p.transit.km <= 0.5; }).length + ' of ' + L.length, 'homes with transit within 500 m') + '</div>' +
         '<p class="xs muted" style="margin-top:.5rem">Commute times are estimates. School and transit distances are straight-line and sourced from simulated map data. Open any home\'s Map view for detail.</p></section>';
       }
@@ -1737,9 +1740,9 @@ DR.STATUS = {
     var pts = DR.PROPERTIES.filter(function (p) { return p.carpet; }).map(function (p) { return { p: p, v: Math.round(p.price * 1e5 / p.carpet) }; }).sort(function (a, b) { return a.v - b.v; });
     var lo = pts[0].v, hi = pts[pts.length - 1].v, med = pts[Math.floor(pts.length / 2)].v, px = function (v) { return 14 + (v - lo) / (hi - lo) * 312; };
     var focusIds = prof ? res.focus.map(function (r) { return r.p.id; }) : [];
-    var strip = '<svg viewBox="0 0 340 64" class="chart" role="img" aria-label="Price per square foot of carpet across researched homes"><line x1="14" x2="326" y1="26" y2="26" stroke="#e4e0d5" stroke-width="2"/><line x1="' + px(med) + '" x2="' + px(med) + '" y1="12" y2="40" stroke="#6f6b61" stroke-dasharray="2 2"/>' +
-      pts.map(function (x) { var f = focusIds.indexOf(x.p.id) >= 0; return '<circle cx="' + px(x.v) + '" cy="26" r="' + (f ? 6 : 4.5) + '" fill="' + (f ? '#36342e' : '#fffefb') + '" stroke="#36342e" stroke-width="1.5"><title>' + esc(NM(x.p)) + ': ₹' + x.v.toLocaleString('en-IN') + '/sq ft</title></circle>'; }).join('') +
-      '<text x="14" y="58" font-size="9.5" fill="#6f6b61" font-family="ui-monospace,monospace">₹' + lo.toLocaleString('en-IN') + '</text><text x="' + px(med) + '" y="58" text-anchor="middle" font-size="9.5" fill="#6f6b61" font-family="ui-monospace,monospace">median ₹' + med.toLocaleString('en-IN') + '</text><text x="326" y="58" text-anchor="end" font-size="9.5" fill="#6f6b61" font-family="ui-monospace,monospace">₹' + hi.toLocaleString('en-IN') + '</text></svg>';
+    var strip = '<svg viewBox="0 0 340 64" class="chart" role="img" aria-label="Price per square foot of carpet across researched homes"><line x1="14" x2="326" y1="26" y2="26" stroke="#E3E9EF" stroke-width="2"/><line x1="' + px(med) + '" x2="' + px(med) + '" y1="12" y2="40" stroke="#5B6775" stroke-dasharray="2 2"/>' +
+      pts.map(function (x) { var f = focusIds.indexOf(x.p.id) >= 0; return '<circle cx="' + px(x.v) + '" cy="26" r="' + (f ? 6 : 4.5) + '" fill="' + (f ? '#2B5876' : '#FFFFFF') + '" stroke="#2B5876" stroke-width="1.5"><title>' + esc(NM(x.p)) + ': ₹' + x.v.toLocaleString('en-IN') + '/sq ft</title></circle>'; }).join('') +
+      '<text x="14" y="58" font-size="9.5" fill="#5B6775" font-family="ui-monospace,monospace">₹' + lo.toLocaleString('en-IN') + '</text><text x="' + px(med) + '" y="58" text-anchor="middle" font-size="9.5" fill="#5B6775" font-family="ui-monospace,monospace">median ₹' + med.toLocaleString('en-IN') + '</text><text x="326" y="58" text-anchor="end" font-size="9.5" fill="#5B6775" font-family="ui-monospace,monospace">₹' + hi.toLocaleString('en-IN') + '</text></svg>';
     h += '<section class="ins sec">' + secHead('activity', 'Market & investment', 'Descriptive only, from the ' + pts.length + ' researched homes with a known carpet area') +
       '<div class="card" style="margin-top:.75rem"><div class="caps">₹ per sq ft of carpet area</div>' + strip + '<p class="xs muted">' + (prof ? 'Filled dots are your recommended homes. ' : '') + 'This is the spread in our simulated dataset, not market data.</p></div>' +
       '<p class="small muted" style="margin-top:.75rem">' + ((prof && prof.intent === 'invest') ? 'Use price per sq ft with rent and delivery risk, not on its own. Liquidity and resale data aren\'t covered in this prototype. ' : 'You are buying a home to live in. Switch to an investment profile in onboarding to see rent and yield. ') + 'We will never show price-appreciation forecasts as fact.</p></section>';
@@ -1870,19 +1873,19 @@ DR.STATUS = {
     var ra = hash(p.road) * Math.PI / 180, dx = Math.cos(ra) * 400, dy = Math.sin(ra) * 400;
     out += '<rect width="' + W + '" height="' + H + '" fill="#F3F0EA"/>';
     [[25, 'Lake'], [200, 'Park']].forEach(function (b, i) { var a = (hash(p.id + b[1]) + i * 140) * Math.PI / 180; out += '<ellipse cx="' + (cx + Math.cos(a) * 120) + '" cy="' + (cy + Math.sin(a) * 105) + '" rx="' + (34 + i * 8) + '" ry="22" fill="' + (i ? '#2E7D5B' : '#4A6A8A') + '" opacity=".1"/>'; });
-    [ra + 1.2, ra + 2.3].forEach(function (a) { out += '<line x1="' + (cx - Math.cos(a) * 400) + '" y1="' + (cy - Math.sin(a) * 400) + '" x2="' + (cx + Math.cos(a) * 400) + '" y2="' + (cy + Math.sin(a) * 400) + '" stroke="#fffefb" stroke-width="5"/>'; });
-    out += '<line x1="' + (cx - dx) + '" y1="' + (cy - dy) + '" x2="' + (cx + dx) + '" y2="' + (cy + dy) + '" stroke="#e4e0d5" stroke-width="14"/><line x1="' + (cx - dx) + '" y1="' + (cy - dy) + '" x2="' + (cx + dx) + '" y2="' + (cy + dy) + '" stroke="#fffefb" stroke-width="10"/>';
+    [ra + 1.2, ra + 2.3].forEach(function (a) { out += '<line x1="' + (cx - Math.cos(a) * 400) + '" y1="' + (cy - Math.sin(a) * 400) + '" x2="' + (cx + Math.cos(a) * 400) + '" y2="' + (cy + Math.sin(a) * 400) + '" stroke="#FFFFFF" stroke-width="5"/>'; });
+    out += '<line x1="' + (cx - dx) + '" y1="' + (cy - dy) + '" x2="' + (cx + dx) + '" y2="' + (cy + dy) + '" stroke="#E3E9EF" stroke-width="14"/><line x1="' + (cx - dx) + '" y1="' + (cy - dy) + '" x2="' + (cx + dx) + '" y2="' + (cy + dy) + '" stroke="#FFFFFF" stroke-width="10"/>';
     var lx = cx + Math.cos(ra) * 120, ly = cy + Math.sin(ra) * 120, deg = (ra * 180 / Math.PI) % 180; if (deg > 90) deg -= 180; if (deg < -90) deg += 180;
-    out += '<text x="' + lx + '" y="' + ly + '" dy="3.5" text-anchor="middle" font-size="9.5" fill="#6f6b61" font-family="system-ui,sans-serif" transform="rotate(' + deg + ' ' + lx + ' ' + ly + ')">' + esc(p.road) + '</text>';
-    [1, 2, 3].forEach(function (k) { out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + k * K + '" fill="none" stroke="#6f6b61" stroke-opacity=".28" stroke-dasharray="3 4"/><text x="' + (cx + 4) + '" y="' + (cy - k * K - 4) + '" font-size="9" fill="#6f6b61" font-family="ui-monospace,monospace">' + k + ' km</text>'; });
+    out += '<text x="' + lx + '" y="' + ly + '" dy="3.5" text-anchor="middle" font-size="9.5" fill="#5B6775" font-family="system-ui,sans-serif" transform="rotate(' + deg + ' ' + lx + ' ' + ly + ')">' + esc(p.road) + '</text>';
+    [1, 2, 3].forEach(function (k) { out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + k * K + '" fill="none" stroke="#5B6775" stroke-opacity=".28" stroke-dasharray="3 4"/><text x="' + (cx + 4) + '" y="' + (cy - k * K - 4) + '" font-size="9" fill="#5B6775" font-family="ui-monospace,monospace">' + k + ' km</text>'; });
     vis.forEach(function (x) {
       var a = hash(x.n + p.id) * Math.PI / 180, rr = Math.min(x.km, 3.4) * K, px = cx + Math.cos(a) * rr, py = cy + Math.sin(a) * rr, c = MAPCAT[x.cat], sel = ui.poi === x.id;
-      out += '<g class="poi" data-a="poi" data-v="' + x.id + '" tabindex="0" role="button" aria-label="' + esc(x.n + ', ' + x.km + ' km') + '">' + (x.cat === 'dev' ? '<rect x="' + (px - 7) + '" y="' + (py - 7) + '" width="14" height="14" rx="3" fill="' + c[1] + '" stroke="#fffefb" stroke-width="2" stroke-dasharray="' + (sel ? '0' : '3 2') + '"/>' : '<circle cx="' + px + '" cy="' + py + '" r="' + (sel ? 9 : 7) + '" fill="' + c[1] + '" stroke="#fffefb" stroke-width="2"/>') + '<circle cx="' + px + '" cy="' + py + '" r="16" fill="transparent"/></g>';
-      if (sel) { var tw = Math.min(220, x.n.length * 5.6 + 60), tx = Math.max(6, Math.min(W - tw - 6, px - tw / 2)), ty = py - 38 < 4 ? py + 14 : py - 38; out += '<rect x="' + tx + '" y="' + ty + '" width="' + tw + '" height="24" rx="6" fill="#201515"/><text x="' + (tx + tw / 2) + '" y="' + (ty + 16) + '" text-anchor="middle" font-size="10.5" fill="#fffefb" font-family="system-ui,sans-serif">' + esc(x.n) + ' · ' + x.km + ' km</text>'; }
+      out += '<g class="poi" data-a="poi" data-v="' + x.id + '" tabindex="0" role="button" aria-label="' + esc(x.n + ', ' + x.km + ' km') + '">' + (x.cat === 'dev' ? '<rect x="' + (px - 7) + '" y="' + (py - 7) + '" width="14" height="14" rx="3" fill="' + c[1] + '" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="' + (sel ? '0' : '3 2') + '"/>' : '<circle cx="' + px + '" cy="' + py + '" r="' + (sel ? 9 : 7) + '" fill="' + c[1] + '" stroke="#FFFFFF" stroke-width="2"/>') + '<circle cx="' + px + '" cy="' + py + '" r="16" fill="transparent"/></g>';
+      if (sel) { var tw = Math.min(220, x.n.length * 5.6 + 60), tx = Math.max(6, Math.min(W - tw - 6, px - tw / 2)), ty = py - 38 < 4 ? py + 14 : py - 38; out += '<rect x="' + tx + '" y="' + ty + '" width="' + tw + '" height="24" rx="6" fill="#1F2933"/><text x="' + (tx + tw / 2) + '" y="' + (ty + 16) + '" text-anchor="middle" font-size="10.5" fill="#FFFFFF" font-family="system-ui,sans-serif">' + esc(x.n) + ' · ' + x.km + ' km</text>'; }
     });
-    out += '<circle cx="' + cx + '" cy="' + cy + '" r="13" fill="#36342e" stroke="#fffefb" stroke-width="3"/><path d="M' + (cx - 5) + ' ' + (cy + 1) + 'l5-5 5 5v5h-10z" fill="#fffefb"/>';
-    out += '<rect x="' + (cx - 60) + '" y="' + (cy + 18) + '" width="120" height="18" rx="5" fill="#fffefb" opacity=".95"/><text x="' + cx + '" y="' + (cy + 30.5) + '" text-anchor="middle" font-size="10" font-weight="600" fill="#201515" font-family="system-ui,sans-serif">' + esc(NM(p)) + '</text>';
-    out += '<rect x="8" y="8" width="128" height="18" rx="5" fill="#fffefb" opacity=".95"/><text x="72" y="20.5" text-anchor="middle" font-size="9.5" fill="#6f6b61" font-family="system-ui,sans-serif">Schematic demo map</text>';
+    out += '<circle cx="' + cx + '" cy="' + cy + '" r="13" fill="#2B5876" stroke="#FFFFFF" stroke-width="3"/><path d="M' + (cx - 5) + ' ' + (cy + 1) + 'l5-5 5 5v5h-10z" fill="#FFFFFF"/>';
+    out += '<rect x="' + (cx - 60) + '" y="' + (cy + 18) + '" width="120" height="18" rx="5" fill="#FFFFFF" opacity=".95"/><text x="' + cx + '" y="' + (cy + 30.5) + '" text-anchor="middle" font-size="10" font-weight="600" fill="#1F2933" font-family="system-ui,sans-serif">' + esc(NM(p)) + '</text>';
+    out += '<rect x="8" y="8" width="128" height="18" rx="5" fill="#FFFFFF" opacity=".95"/><text x="72" y="20.5" text-anchor="middle" font-size="9.5" fill="#5B6775" font-family="system-ui,sans-serif">Schematic demo map</text>';
     var counts = {}; pts.forEach(function (x) { counts[x.cat] = (counts[x.cat] || 0) + 1; });
     var chips = '<div class="hscroll" style="margin-top:1rem"><button class="chip ' + (f === 'all' ? 'on' : '') + '" data-a="mapf" data-v="all">All · ' + pts.length + '</button>' + Object.keys(MAPCAT).filter(function (k) { return counts[k]; }).map(function (k) { return '<button class="chip ' + (f === k ? 'on' : '') + '" data-a="mapf" data-v="' + k + '">' + ic(MAPCAT[k][2], 'sm') + MAPCAT[k][0] + ' · ' + counts[k] + '</button>'; }).join('') + '</div>';
     var list = vis.slice().sort(function (a, b) { return a.km - b.km; }).map(function (x) { var c = MAPCAT[x.cat]; return '<div class="near ' + (ui.poi === x.id ? 'sel' : '') + '" data-a="poi" data-v="' + x.id + '"><span class="dot2" style="background:' + c[1] + (x.cat === 'dev' ? ';border-radius:3px' : '') + '"></span><span style="min-width:0"><span>' + esc(x.n) + '</span><span class="xs muted" style="display:block">' + ({ school: 'School', hospital: 'Hospital', transit: 'Transit', facility: 'Facility', dev: 'Development' })[x.cat] + (x.stage ? ' · ' + x.stage : '') + '</span></span><span class="d">' + x.km + ' km</span></div>'; }).join('');
@@ -2225,7 +2228,7 @@ DR.STATUS = {
       case 'copyEmail': (navigator.clipboard ? navigator.clipboard.writeText('support@example.com') : Promise.reject()).then(function () { toast('Email address copied.'); }, function () { toast('Copy isn\'t available here. Select the address instead.'); }); break;
       case 'copyData': var dump = JSON.stringify({ account: acct(), profile: st.profile, shortlist: st.shortlist, theme: st.theme || 'light', notifications: nprefs() }, null, 2); (navigator.clipboard ? navigator.clipboard.writeText(dump) : Promise.reject()).then(function () { toast('Your data was copied as JSON.'); }, function () { sheet('Your data', '<pre class="mono" style="white-space:pre-wrap;user-select:all;font-size:.75rem">' + esc(dump) + '</pre>'); }); break;
       case 'clearChat': st.chat = []; save(); render(); toast('Advisor chat cleared.'); break;
-      case 'askDelete': sheet('Delete all data?', '<p class="small">This removes your profile, shortlist, notes and settings from this device. It can\'t be undone.</p><div style="display:grid;gap:.5rem;margin-top:1.25rem"><button class="btn block" style="background:var(--danger);color:#fffefb" data-a="reset">Delete everything</button><button class="btn ghost block" data-a="close">Cancel</button></div>'); break;
+      case 'askDelete': sheet('Delete all data?', '<p class="small">This removes your profile, shortlist, notes and settings from this device. It can\'t be undone.</p><div style="display:grid;gap:.5rem;margin-top:1.25rem"><button class="btn block" style="background:var(--danger);color:#FFFFFF" data-a="reset">Delete everything</button><button class="btn ghost block" data-a="close">Cancel</button></div>'); break;
       case 'askLogout': sheet('Log out?', '<p class="small">There are no server accounts in this prototype, so logging out clears your profile, shortlist and settings from this device.</p><div style="display:grid;gap:.5rem;margin-top:1.25rem"><button class="btn primary block" data-a="reset">Log out</button><button class="btn ghost block" data-a="close">Cancel</button></div>'); break;
       case 'confirmAssumed': st.assumedOk = true; save(); render(); toast('Thanks. Your assumed settings are now confirmed.'); break;
       case 'poi': ui.poi = ui.poi === v ? null : v; render(); break;

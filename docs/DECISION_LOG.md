@@ -37,5 +37,7 @@ Defaults for Q1–Q7 and all proposed decisions were accepted by the user on 202
 
 | DL25 | Visual system switched to **"Zapier Warm Automation"** (supersedes the "Zero Interface" palette, the navy CTA and the white-only background). Creme canvas #fffefb, warm ink #201515, sand borders, Inter + JetBrains Mono, pill buttons, orange #ff4f00 CTAs with dark text (5.4:1, white text failed AA at 3.3:1), orange inset tab underlines. Dark mode kept and retuned to warm charcoal. Cards use 12px radius (the file's "pill cards" can't hold content). Degular Display and GT Alpina are licensed fonts, so Inter 700 tight stands in. Secondary text darkened #939084 to #6f6b61 for AA | ✅ (user, 2026-11-28) | styles.css |
 
+| DL26 | Visual system switched again to **"Soft UI Evolution"** (supersedes DL25, user disliked the warm/orange look). Soft base #F6F9FC with white cards and soft shadows, charcoal ink #1F2933, system font + JetBrains Mono, 10px buttons, 12px cards, 20px chips. Soft blue #87CEEB CTAs with dark text (9:1); #1F6F99 for blue text and links. Soft pink #FFB6C1 marks AI content (not used as text: 1.7:1 would fail AA). Soft green #90EE90 for on-switches. Issue notes use a soft amber tint so warnings don't look like AI. Dark mode retuned to cool charcoal | ✅ (user, 2026-11-28) | styles.css |
+
 ## Open questions
 None blocking. Waiting on approval of DL19–DL20 and the go-ahead to start building.
