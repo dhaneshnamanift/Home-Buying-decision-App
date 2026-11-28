@@ -387,17 +387,41 @@
   };
 
   var SL = { considering: 'Considering', visit: 'Visit planned', investigating: 'Investigating', visited: 'Visited', walked: 'Walked away' };
+  /* Tone badge: semantic colour on a soft tint (pos = green, caution = amber, risk = red, info = slate blue, neutral) */
+  function tb(text, tone, icon) { return '<span class="tb tb-' + tone + '">' + (icon ? ic(icon, 'sm') : '') + text + '</span>'; }
+  var FIT_TONE = { Strong: 'pos', Good: 'info', Partial: 'caution', None: 'risk' };
+  var EV_TONE = { High: 'pos', Medium: 'caution', Low: 'risk' };
+  var ACT_TONE = { visit: 'info', investigate: 'caution', shortlist: 'neutral', walk: 'risk' };
+  var SL_TONE = { considering: 'neutral', visit: 'info', investigating: 'caution', visited: 'pos', walked: 'risk' };
   R.shortlist = function () {
     if (!st.profile) return gate('Save homes to your shortlist', 'Shortlists compare homes against your needs, so we need a few details first.');
     var ids = st.order.filter(function (id) { return st.shortlist[id]; });
     if (!ids.length) return { title: 'Shortlist', html: '<div class="empty" style="padding-top:4rem"><div class="ic">' + ic('bookmark') + '</div><h3 class="h">Nothing saved yet</h3><p class="small muted" style="margin:.5rem 0 1rem">Swipe a card right on Home, or tap Save on any research page.</p><button class="btn primary sm" data-go="#home">Go to Home</button></div>' };
-    var h = '<p class="small muted" style="padding-top:.25rem">Select 2–3 homes to compare against your priorities.</p>' + ids.map(function (id) {
-      var r = E.evaluate(E.prop(id), st.profile), on = st.cmp.indexOf(id) >= 0;
-      var changed = st.skip && r.p.devs.indexOf('d1') >= 0;
-      return '<div class="card" style="margin-top:.75rem"><div style="display:flex;gap:.75rem;align-items:flex-start"><button class="chip ' + (on ? 'on' : '') + '" data-a="cmp" data-v="' + id + '" aria-label="Select for compare" style="padding:4px">' + ic(on ? 'check' : 'plus', 'sm') + '</button><div style="flex:1;min-width:0" class="tap" data-go="#p-' + id + '"><div class="meta" style="display:flex;justify-content:space-between"><b>' + esc(NM(r.p)) + '</b><span class="price">' + lakh(r.p.price) + '</span></div><div class="xs muted">' + esc(r.p.locality) + ' · ' + r.p.bhk + ' BHK</div><div style="display:flex;gap:.75rem;margin-top:.5rem;flex-wrap:wrap">' + fit(r.band) + evi(r.ev) + '</div>' + (changed ? '<div class="xs" style="margin-top:.5rem;color:var(--s-sourced)">' + ic('train', 'sm') + ' Nearby metro stage changed</div>' : '') + '</div></div>' +
-        '<div class="hscroll" style="margin-top:.75rem">' + Object.keys(SL).map(function (k) { return '<button class="chip ' + (st.shortlist[id] === k ? 'on' : '') + '" data-a="slst" data-id="' + id + '" data-v="' + k + '" style="font-size:.75rem;padding:4px 8px">' + SL[k] + '</button>'; }).join('') + '</div></div>';
-    }).join('') + '<div style="height:4rem"></div>';
-    var cta = '<div class="sticky-cta" style="bottom:62px;border-top:0;background:transparent"><button class="btn primary block" data-go="#compare"' + (st.cmp.length < 2 ? ' disabled style="opacity:.4"' : '') + '>' + ic('scale') + ' Compare ' + st.cmp.length + ' homes</button></div>';
+    var rs = ids.map(function (id) { return E.evaluate(E.prop(id), st.profile); });
+    var nVisit = rs.filter(function (r) { return r.action === 'visit'; }).length, nCheck = rs.filter(function (r) { return r.action === 'investigate'; }).length;
+    var nRisk = rs.reduce(function (a, r) { return a + issues(r).filter(function (f) { return f.severity === 'high'; }).length; }, 0);
+    var h = '<div class="sl-page"><div class="sl-sum">' +
+      '<div><b>' + ids.length + '</b><span>saved</span></div>' +
+      '<div class="t-info"><b>' + nVisit + '</b><span>ready to visit</span></div>' +
+      '<div class="t-caution"><b>' + nCheck + '</b><span>need checking</span></div>' +
+      '<div class="' + (nRisk ? 't-risk' : 't-pos') + '"><b>' + nRisk + '</b><span>' + (nRisk === 1 ? 'high risk' : 'high risks') + '</span></div></div>' +
+      '<p class="small muted sl-hint">' + ic('scale', 'sm') + ' Tap <b>Compare</b> on 2–3 homes to see them side by side.</p>' +
+      rs.map(function (r) {
+        var id = r.p.id, on = st.cmp.indexOf(id) >= 0, is = issues(r), top = is[0];
+        var changed = st.skip && r.p.devs.indexOf('d1') >= 0;
+        return '<div class="card sl-card' + (on ? ' sel' : '') + '">' +
+          '<div class="sl-top"><div class="sl-ph tap" data-go="#p-' + id + '">' + photo(r.p, 96, true) + '</div>' +
+          '<div class="sl-main tap" data-go="#p-' + id + '"><div class="sl-row"><b class="sl-name">' + esc(NM(r.p)) + '</b><span class="price">' + lakh(r.p.price) + '</span></div>' +
+          '<div class="xs muted">' + esc(r.p.locality) + ' · ' + r.p.bhk + ' BHK ' + r.p.type.toLowerCase() + '</div>' +
+          '<div class="sl-badges">' + (r.fails.length ? tb(esc(r.fails[0].text), 'risk', 'alert') : tb(r.band + ' fit', FIT_TONE[r.band], 'checkCircle')) + tb(r.ev.level + ' evidence', EV_TONE[r.ev.level], 'fileText') + '</div></div>' +
+          '</div>' +
+          (top ? '<div class="sl-issue ' + (top.severity === 'high' ? 't-risk' : 't-caution') + '">' + ic('alert', 'sm') + '<span>' + esc(issueLabel(top)) + (is.length > 1 ? ' <span class="muted">· +' + (is.length - 1) + ' more</span>' : '') + '</span><span class="more" data-go="#p-' + id + '-evidence">Details</span></div>'
+            : '<div class="sl-issue t-pos">' + ic('checkCircle', 'sm') + '<span>No open issues on critical facts</span></div>') +
+          (changed ? '<div class="sl-issue t-info">' + ic('train', 'sm') + '<span>Nearby metro stage changed</span><span class="more" data-go="#p-' + id + '-future">View</span></div>' : '') +
+          '<div class="sl-next"><span class="sl-ns"><span class="xs muted">Next step</span>' + tb(ACT[r.action][0], ACT_TONE[r.action], ACT[r.action][1]) + '</span><button class="sl-cmp' + (on ? ' on' : '') + '" data-a="cmp" data-v="' + id + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Remove from' : 'Add to') + ' comparison">' + ic(on ? 'check' : 'plus', 'sm') + (on ? 'Comparing' : 'Compare') + '</button></div>' +
+          '<div class="sl-status" role="group" aria-label="Status">' + Object.keys(SL).map(function (k) { var sel = st.shortlist[id] === k; return '<button class="sl-st' + (sel ? ' on tb-' + SL_TONE[k] : '') + '" data-a="slst" data-id="' + id + '" data-v="' + k + '" aria-pressed="' + sel + '"><i class="dot-' + SL_TONE[k] + '"></i>' + SL[k] + '</button>'; }).join('') + '</div></div>';
+      }).join('') + '<div style="height:4rem"></div></div>';
+    var cta = '<div class="sticky-cta" style="bottom:62px;border-top:0;background:transparent;box-shadow:none"><button class="btn primary block" data-go="#compare"' + (st.cmp.length < 2 ? ' disabled style="opacity:.4"' : '') + '>' + ic('scale') + ' Compare ' + st.cmp.length + ' homes</button></div>';
     return { title: 'Shortlist', html: h, after: cta };
   };
 
@@ -409,11 +433,11 @@
     function row(label, fn, better) {
       var vals = rs.map(fn), raw = rs.map(function (r) { return better ? better(r) : null; });
       var diff = vals.some(function (v) { return v !== vals[0]; }), best = better ? raw.indexOf(Math.max.apply(null, raw)) : -1;
-      return '<tr class="' + (diff ? 'diff' : '') + '"><td>' + label + '</td>' + vals.map(function (v, i) { return '<td class="' + (i === best && diff ? 'best' : '') + '">' + v + '</td>'; }).join('') + '</tr>';
+      return '<tr class="' + (diff ? 'diff' : '') + '"><td>' + label + '</td>' + vals.map(function (v, i) { return '<td class="' + (i === best && diff && String(v).indexOf('st conflicting') < 0 ? 'best' : '') + '">' + v + '</td>'; }).join('') + '</tr>';
     }
     var t = '<table class="cmp"><thead><tr><th></th>' + rs.map(function (r) { return '<th>' + esc(NM(r.p)) + '</th>'; }).join('') + '</tr></thead><tbody>' +
-      row('Fit', function (r) { return r.band; }, function (r) { return r.score; }) +
-      row('Next step', function (r) { return ACT[r.action][0]; }) +
+      row('Fit', function (r) { return tb(r.band, FIT_TONE[r.band]); }, function (r) { return r.score; }) +
+      row('Next step', function (r) { return tb(ACT[r.action][0], ACT_TONE[r.action]); }) +
       row('Price', function (r) { return '<span class="mono">' + lakh(r.p.price) + '</span><br>' + badge(E.claim(r.p, 'price').status); }, function (r) { return -r.p.price; }) +
       row('All-in est.', function (r) { return '<span class="mono">~' + lakh(E.costs(r.p).total) + '</span>'; }, function (r) { return -E.costs(r.p).total; }) +
       row('Carpet', function (r) { var c = E.claim(r.p, 'carpet'); return '<span class="mono">' + esc(c.value) + '</span><br>' + badge(c.status); }, function (r) { return r.p.carpet || 0; }) +
@@ -425,16 +449,16 @@
         row('Status', function (r) { var pr = r.p.inv && r.p.inv.progress; return r.p.stage === 'Ready to move' ? 'Ready, rentable now' : 'Under construction' + (pr ? '<br><span class="mono">' + pr.pct + '%</span> built' : '<br>' + badge('unknown')); }) +
         row('Possession', function (r) { var c = E.claim(r.p, 'possession'); return esc(c.value) + '<br>' + badge(c.status); }) +
         row('Development nearby', function (r) { var g = E.growth(r.p, devStage); return g ? esc(g.st) + '<br><span class="xs muted">' + g.km + ' km</span>' : badge('unknown'); }, function (r) { var g = E.growth(r.p, devStage); return g ? g.s : -1; }) +
-        row('Investment risks', function (r) { return E.investRisks(r.p, st.profile).filter(function (k) { return k.sev !== 'low'; }).length || 'None major'; })
+        row('Investment risks', function (r) { var n = E.investRisks(r.p, st.profile).filter(function (k) { return k.sev !== 'low'; }).length; return n ? tb(n + (n > 1 ? ' risks' : ' risk'), n > 1 ? 'risk' : 'caution') : tb('None major', 'pos'); })
       :
         st.profile.places.map(function (pl) { return row(pl.label.split(' · ')[0] + ' commute', function (r) { return '<span class="mono">' + r.p.commute[pl.key] + ' min</span>'; }, function (r) { return -r.p.commute[pl.key]; }); }).join('') +
         row('Possession', function (r) { var c = E.claim(r.p, 'possession'); return esc(c.value) + '<br>' + badge(c.status); }) +
         row('Nearest school', function (r) { return r.p.schools.length ? Math.min.apply(null, r.p.schools.map(function (s) { return s.km; })) + ' km' : badge('unknown'); }, function (r) { return r.p.schools.length ? -Math.min.apply(null, r.p.schools.map(function (s) { return s.km; })) : -99; })) +
-      row('Evidence', function (r) { return r.ev.level; }, function (r) { return r.ev.v; }) +
-      row('Open issues', function (r) { return r.findings.filter(function (f) { return f.severity !== 'low'; }).map(function (f) { return esc(f.title); }).join('<br>') || 'None'; }) +
+      row('Evidence', function (r) { return tb(r.ev.level, EV_TONE[r.ev.level]); }, function (r) { return r.ev.v; }) +
+      row('Open issues', function (r) { var fs = r.findings.filter(function (f) { return f.severity !== 'low'; }); return fs.length ? fs.map(function (f) { return '<span class="cmp-issue ' + (f.severity === 'high' ? 't-risk' : 't-caution') + '">' + esc(f.title) + '</span>'; }).join('') : tb('None', 'pos'); }) +
       '</tbody></table>';
-    var h = '<div class="card warm enter" style="margin-top:.25rem"><div class="caps" style="margin-bottom:.375rem">Decision Advisor</div><div class="small">' + adv.html + '</div><div class="chips" style="margin-top:.75rem">' + (isInv() ? ['What rent could these earn?', 'What\'s the real all-in cost?', 'What are the trade-offs?'] : ['Which should we visit first?', 'What\'s the real all-in cost?', 'What are we compromising on?']).map(function (q) { return '<button class="chip" data-a="ask" data-q="' + esc(q) + '">' + esc(q) + '</button>'; }).join('') + '</div></div>' +
-      '<div class="sec" style="margin-top:1.25rem;overflow-x:auto">' + t + '</div><p class="xs muted" style="margin-top:.75rem">Highlighted rows differ. Bold = better on that row. Commutes are estimates and all-in costs include assumptions.</p>';
+    var h = '<div class="cmp-page"><div class="card cmp-adv enter" style="margin-top:.25rem"><div style="margin-bottom:.625rem">' + tb('Decision Advisor', 'info', 'layers') + '</div><div class="small">' + adv.html + '</div><div class="chips" style="margin-top:.75rem">' + (isInv() ? ['What rent could these earn?', 'What\'s the real all-in cost?', 'What are the trade-offs?'] : ['Which should we visit first?', 'What\'s the real all-in cost?', 'What are we compromising on?']).map(function (q) { return '<button class="chip" data-a="ask" data-q="' + esc(q) + '">' + esc(q) + '</button>'; }).join('') + '</div></div>' +
+      '<div class="sec" style="margin-top:1.25rem;overflow-x:auto">' + t + '</div><p class="xs muted" style="margin-top:.75rem">Highlighted rows differ. <span class="t-pos-dot"></span> marks the better value on that row. Commutes are estimates and all-in costs include assumptions.</p></div>';
     return { title: 'Compare', back: '#shortlist', html: h };
   };
 
