@@ -698,3 +698,20 @@ h1.h, h2.h { letter-spacing: -.025em; }
 .sl-cmp.on .box { background: var(--cta); border-color: var(--cta); color: #FFFFFF; }
 .sl-cmp .box .i { width: 12px; height: 12px; }
 :root[data-theme="dark"] .sl-foot { border-top-color: var(--border); }
+
+/* ---------- Shortlist: minimal status chips (2026-11-28) ---------- */
+.sl-sub { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.sl-sub .xs { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.sl-sub .sl-next { flex: none; }
+.sl-chips { display: flex; gap: .25rem; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.sl-chips::-webkit-scrollbar { display: none; }
+.sl-chip { flex: none; padding: 4px 10px; border-radius: 9999px; background: none; color: var(--ink-muted); font-size: .6875rem; font-weight: 500; white-space: nowrap; transition: background .2s var(--ease), color .2s var(--ease); }
+.sl-chip:hover { color: var(--ink); }
+.sl-chip.on { background: var(--chip-bg); color: var(--ink); font-weight: 600; box-shadow: 0 0 0 1px var(--border); }
+.sl-page .sl-foot { gap: .5rem; }
+.sl-page .sl-cmp, .sl-page .sl-cmp.on { flex: none; }
+.sl-pick { position: absolute; top: 6px; left: 6px; z-index: 3; width: 22px; height: 22px; border-radius: 7px; background: rgba(255,255,255,.92); box-shadow: 0 0 0 1.5px rgba(28,29,26,.18); display: grid; place-items: center; color: #FFFFFF; }
+.sl-pick.on { background: var(--cta); box-shadow: none; }
+.sl-pick .i { width: 13px; height: 13px; }
+.sl-chips { gap: 2px; }
+.sl-chip { padding: 4px 9px; }

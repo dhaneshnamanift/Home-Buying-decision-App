@@ -402,24 +402,22 @@
     var nRisk = rs.reduce(function (a, r) { return a + issues(r).filter(function (f) { return f.severity === 'high'; }).length; }, 0);
     var h = '<div class="sl-page">' +
       '<div class="sl-sum"><div><b>' + ids.length + '</b><span>saved</span></div><div><b>' + nVisit + '</b><span>ready to visit</span></div><div><b>' + nCheck + '</b><span>need checking</span></div><div><b' + (nRisk ? ' class="t-caution"' : '') + '>' + nRisk + '</b><span>' + (nRisk === 1 ? 'high risk' : 'high risks') + '</span></div></div>' +
-      '<p class="xs muted sl-hint">Tick 2–3 homes to compare them side by side.</p>' +
+      '<p class="xs muted sl-hint">Tick the box on 2–3 photos to compare them side by side.</p>' +
       rs.map(function (r) {
         var id = r.p.id, on = st.cmp.indexOf(id) >= 0, top = issues(r)[0], more = issues(r).length - 1;
         var changed = st.skip && r.p.devs.indexOf('d1') >= 0;
         var next = r.action === 'investigate' ? '<span class="sl-next t-caution">' + ic('search', 'sm') + 'Investigate first</span>' : '<span class="sl-next">' + ic(ACT[r.action][1], 'sm') + ACT[r.action][0] + '</span>';
         return '<div class="card sl-card">' +
-          '<div class="sl-top"><div class="sl-ph tap" data-go="#p-' + id + '">' + photo(r.p, 84, true) + '</div>' +
+          '<div class="sl-top"><div class="sl-ph tap" data-go="#p-' + id + '">' + photo(r.p, 84, true) + '<button class="sl-pick' + (on ? ' on' : '') + '" data-a="cmp" data-v="' + id + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Remove from' : 'Add to') + ' comparison">' + (on ? ic('check', 'sm') : '') + '</button></div>' +
           '<div class="sl-main tap" data-go="#p-' + id + '">' +
             '<div class="sl-row"><b class="sl-name">' + esc(NM(r.p)) + '</b><span class="price">' + lakh(r.p.price) + '</span></div>' +
-            '<div class="xs muted">' + esc(r.p.locality.split(',')[0]) + ' · ' + r.p.bhk + ' BHK · ' + esc(r.p.stage) + '</div>' +
+            '<div class="sl-sub"><span class="xs muted">' + esc(r.p.locality.split(',')[0]) + ' · ' + r.p.bhk + ' BHK</span>' + next + '</div>' +
             '<div class="sl-sig">' + (r.fails.length ? '<span class="xs muted">' + esc(r.fails[0].text) + '</span>' : fit(r.band)) + evi(r.ev) + '</div>' +
             (top ? '<div class="sl-warn' + (top.severity === 'high' ? ' high' : '') + '">' + ic('alert', 'sm') + '<span>' + esc(issueLabel(top)) + (more > 0 ? ' · +' + more : '') + '</span></div>' : '') +
             (changed ? '<div class="sl-warn info">' + ic('train', 'sm') + '<span>Nearby metro stage changed</span></div>' : '') +
           '</div></div>' +
           '<div class="sl-foot">' +
-            '<label class="sl-status"><span class="sr">Status for ' + esc(NM(r.p)) + '</span><select data-slst="' + id + '">' + Object.keys(SL).map(function (k) { return '<option value="' + k + '"' + (st.shortlist[id] === k ? ' selected' : '') + '>' + SL[k] + '</option>'; }).join('') + '</select>' + ic('down', 'sm') + '</label>' +
-            next +
-            '<button class="sl-cmp' + (on ? ' on' : '') + '" data-a="cmp" data-v="' + id + '" aria-pressed="' + on + '"><span class="box">' + (on ? ic('check', 'sm') : '') + '</span>Compare</button>' +
+            '<div class="sl-chips" role="group" aria-label="Status">' + Object.keys(SL).map(function (k) { var sel = st.shortlist[id] === k; return '<button class="sl-chip' + (sel ? ' on' : '') + '" data-a="slst" data-id="' + id + '" data-v="' + k + '" aria-pressed="' + sel + '">' + SL[k] + '</button>'; }).join('') + '</div>' +
           '</div></div>';
       }).join('') + '<div style="height:4rem"></div></div>';
     var cta = '<div class="sticky-cta" style="bottom:62px;border-top:0;background:transparent;box-shadow:none"><button class="btn primary block" data-go="#compare"' + (st.cmp.length < 2 ? ' disabled style="opacity:.4"' : '') + '>' + ic('scale') + ' Compare ' + st.cmp.length + ' homes</button></div>';
