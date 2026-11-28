@@ -35,5 +35,7 @@ Defaults for Q1–Q7 and all proposed decisions were accepted by the user on 202
 
 | DL24 | City moved from Bengaluru to **Delhi NCR** (supersedes DL14/DL15 location). Real localities and roads (Gurugram sectors, Sohna, Noida, Faridabad, Ghaziabad). Persona offices: Cyber City + Sohna Road. Projects, builders, developments and registry IDs stay fictional. Registration cost assumption is ~7% | ✅ (user, 2026-11-25) | data.js |
 
+| DL25 | Visual system switched to **"Zapier Warm Automation"** (supersedes the "Zero Interface" palette, the navy CTA and the white-only background). Creme canvas #fffefb, warm ink #201515, sand borders, Inter + JetBrains Mono, pill buttons, orange #ff4f00 CTAs with dark text (5.4:1, white text failed AA at 3.3:1), orange inset tab underlines. Dark mode kept and retuned to warm charcoal. Cards use 12px radius (the file's "pill cards" can't hold content). Degular Display and GT Alpina are licensed fonts, so Inter 700 tight stands in. Secondary text darkened #939084 to #6f6b61 for AA | ✅ (user, 2026-11-28) | styles.css |
+
 ## Open questions
 None blocking. Waiting on approval of DL19–DL20 and the go-ahead to start building.

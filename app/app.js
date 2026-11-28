@@ -76,12 +76,12 @@
     var W = 390, s = p.hue * 37 + 11, out = '';
     var sky = ['#F5F1E8', '#F0F0F0', '#F3F0EA'][p.hue % 3], facade = ['#E8E1D3', '#DCD6CB', '#E6DDD0', '#D9DED8'];
     out += rect(0, 0, W, h, sky);
-    out += '<circle cx="' + (300 + (s % 50)) + '" cy="' + (h * 0.22) + '" r="' + (h * 0.09) + '" fill="#FAFAFA" opacity=".9"/>';
+    out += '<circle cx="' + (300 + (s % 50)) + '" cy="' + (h * 0.22) + '" r="' + (h * 0.09) + '" fill="#fffefb" opacity=".9"/>';
     if (p.type === 'Villa') {
       [[70, 0], [205, 1]].forEach(function (v) {
         var x = v[0], y = h * 0.42, w = 120, hh = h * 0.46;
         out += '<path d="M' + (x - 8) + ' ' + y + 'L' + (x + w / 2) + ' ' + (y - h * 0.18) + 'L' + (x + w + 8) + ' ' + y + 'Z" fill="#7A6A55" opacity=".55"/>' + rect(x, y, w, hh, facade[v[1]]);
-        out += rect(x + 16, y + 14, 26, 22, '#252C49', 0.22) + rect(x + w - 42, y + 14, 26, 22, '#252C49', 0.22) + rect(x + w / 2 - 12, y + hh - 34, 24, 34, '#7A6A55', 0.5);
+        out += rect(x + 16, y + 14, 26, 22, '#36342e', 0.22) + rect(x + w - 42, y + 14, 26, 22, '#36342e', 0.22) + rect(x + w / 2 - 12, y + hh - 34, 24, 34, '#7A6A55', 0.5);
       });
     } else {
       var n = 2 + (p.hue % 2);
@@ -89,15 +89,15 @@
         var w = 96 + (s * (t + 1)) % 34, x = 24 + t * (W - 48) / n + (s * (t + 2)) % 18, ht = h * 0.5 + (s * (t + 3)) % Math.round(h * 0.34), y = h - ht - 12;
         out += rect(x, y, w, ht, facade[(t + p.hue) % 4]) + rect(x - 4, y - 6, w + 8, 6, '#C9C2B4');
         for (var fy = y + 8; fy < h - 26; fy += 15) {
-          for (var c = x + 8; c < x + w - 14; c += 17) out += rect(c, fy, 11, 8, '#252C49', 0.16);
-          out += rect(x + 4, fy + 10, w - 8, 2, '#FAFAFA', 0.85);
+          for (var c = x + 8; c < x + w - 14; c += 17) out += rect(c, fy, 11, 8, '#36342e', 0.16);
+          out += rect(x + 4, fy + 10, w - 8, 2, '#fffefb', 0.85);
         }
       }
     }
     for (var k = 0; k < 7; k++) { var tx = 12 + k * 58 + (s * k) % 20, tr = 10 + (s * (k + 1)) % 8; out += rect(tx - 1.5, h - 14 - tr * 0.6, 3, tr, '#7A6A55', 0.5) + '<circle cx="' + tx + '" cy="' + (h - 14 - tr) + '" r="' + tr + '" fill="#2E7D5B" opacity=".28"/>'; }
-    out += rect(0, h - 12, W, 12, '#E4E4E4');
+    out += rect(0, h - 12, W, 12, '#e4e0d5');
     var label = small ? 'Sample' : 'Sample image · not this property';
-    out += rect(8, 8, small ? 46 : 168, 18, '#FAFAFA', 0.92) + '<text x="' + (small ? 31 : 92) + '" y="21" text-anchor="middle" font-size="' + (small ? 10 : 10.5) + '" fill="#5F6368" font-family="system-ui,-apple-system,sans-serif">' + label + '</text>';
+    out += rect(8, 8, small ? 46 : 168, 18, '#fffefb', 0.92) + '<text x="' + (small ? 31 : 92) + '" y="21" text-anchor="middle" font-size="' + (small ? 10 : 10.5) + '" fill="#6f6b61" font-family="system-ui,-apple-system,sans-serif">' + label + '</text>';
     return '<svg viewBox="0 0 ' + W + ' ' + h + '" preserveAspectRatio="xMinYMid slice" width="100%" height="100%" role="img" aria-label="Sample illustration of a residential building, not a photo of this property">' + out + '</svg>';
   }
 
@@ -449,7 +449,7 @@
   };
 
   /* ---------------- Insights: research & decision intelligence (visual) ---------------- */
-  var SC = { verified: '#2E7D5B', sourced: '#4A6A8A', conflicting: '#B26A00', estimated: '#2E7A7A', assumption: '#7A6A55', unknown: '#C8C8C8', not_assessed: '#E4E4E4' };
+  var SC = { verified: '#2E7D5B', sourced: '#4A6A8A', conflicting: '#B26A00', estimated: '#2E7A7A', assumption: '#7A6A55', unknown: '#C8C8C8', not_assessed: '#e4e0d5' };
   function secHead(icon, title, sub) { return '<div class="ins-h"><span class="mark">' + ic(icon, 'sm') + '</span><div><h3 class="h">' + title + '</h3>' + (sub ? '<div class="xs muted">' + sub + '</div>' : '') + '</div></div>'; }
   function diffText(c) {
     var a = c.sources[0].value, b = c.sources[1].value, na = parseFloat(String(a).replace(/[₹,L ]/g, '')), nb = parseFloat(String(b).replace(/[₹,L ]/g, ''));
@@ -483,10 +483,10 @@
     var rh = 24, H = devs.length * rh + 30, x0 = 150, W = 180, svg = '<svg viewBox="0 0 340 ' + H + '" class="chart" role="img" aria-label="Stage reached by each tracked development">';
     devs.forEach(function (d, i) {
       var y = 8 + i * rh, idx = DR.STAGES.indexOf(devStage(d));
-      svg += '<text x="0" y="' + (y + 11) + '" font-size="10.5" fill="#1F2328" font-family="system-ui,sans-serif">' + esc(d.name.length > 24 ? d.name.slice(0, 23) + '…' : d.name) + '</text>';
-      for (var s = 0; s < 6; s++) svg += '<rect x="' + (x0 + s * (W / 6)) + '" y="' + (y + 3) + '" width="' + (W / 6 - 3) + '" height="10" rx="2" fill="' + (s <= idx ? '#252C49' : '#E4E4E4') + '"' + (s <= idx && idx < 3 ? ' opacity=".45"' : '') + '/>';
+      svg += '<text x="0" y="' + (y + 11) + '" font-size="10.5" fill="#201515" font-family="system-ui,sans-serif">' + esc(d.name.length > 24 ? d.name.slice(0, 23) + '…' : d.name) + '</text>';
+      for (var s = 0; s < 6; s++) svg += '<rect x="' + (x0 + s * (W / 6)) + '" y="' + (y + 3) + '" width="' + (W / 6 - 3) + '" height="10" rx="2" fill="' + (s <= idx ? '#36342e' : '#e4e0d5') + '"' + (s <= idx && idx < 3 ? ' opacity=".45"' : '') + '/>';
     });
-    ['Prop.', 'Ann.', 'Appr.', 'Fund.', 'Build', 'Open'].forEach(function (l, s) { svg += '<text x="' + (x0 + s * (W / 6) + (W / 12) - 1.5) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="8.5" fill="#5F6368" font-family="system-ui,sans-serif">' + l + '</text>'; });
+    ['Prop.', 'Ann.', 'Appr.', 'Fund.', 'Build', 'Open'].forEach(function (l, s) { svg += '<text x="' + (x0 + s * (W / 6) + (W / 12) - 1.5) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="8.5" fill="#6f6b61" font-family="system-ui,sans-serif">' + l + '</text>'; });
     return svg + '</svg>';
   }
   function statBox(v, l, tone) { return '<div class="stat"><b class="' + (tone || '') + '">' + v + '</b><span>' + l + '</span></div>'; }
@@ -541,16 +541,16 @@
         var mx = Math.max(prof.budgetMax, Math.max.apply(null, S.map(function (r) { return E.costs(r.p).total; }))) + 3, mn = Math.min.apply(null, S.map(function (r) { return r.p.price; })) - 12;
         var X = function (v) { return 110 + (v - mn) / (mx - mn) * 220; }, rh = 30, Hc = S.length * rh + 30;
         var svg = '<svg viewBox="0 0 340 ' + Hc + '" class="chart" role="img" aria-label="Quoted price and estimated all-in cost against your budget">';
-        S.forEach(function (r, i) { var y = 8 + i * rh, c = E.costs(r.p); svg += '<text x="0" y="' + (y + 13) + '" font-size="11" fill="#1F2328" font-family="system-ui,sans-serif">' + esc(NM(r.p).split(' ')[0]) + '</text><rect x="110" y="' + (y + 3) + '" width="' + (X(c.total) - 110) + '" height="14" rx="3" fill="#252C49" opacity=".22"/><rect x="110" y="' + (y + 3) + '" width="' + (X(r.p.price) - 110) + '" height="14" rx="3" fill="#252C49"/><text x="' + (X(c.total) + 4) + '" y="' + (y + 14) + '" font-size="10" fill="#5F6368" font-family="ui-monospace,monospace">' + c.total + '</text>'; });
+        S.forEach(function (r, i) { var y = 8 + i * rh, c = E.costs(r.p); svg += '<text x="0" y="' + (y + 13) + '" font-size="11" fill="#201515" font-family="system-ui,sans-serif">' + esc(NM(r.p).split(' ')[0]) + '</text><rect x="110" y="' + (y + 3) + '" width="' + (X(c.total) - 110) + '" height="14" rx="3" fill="#36342e" opacity=".22"/><rect x="110" y="' + (y + 3) + '" width="' + (X(r.p.price) - 110) + '" height="14" rx="3" fill="#36342e"/><text x="' + (X(c.total) + 4) + '" y="' + (y + 14) + '" font-size="10" fill="#6f6b61" font-family="ui-monospace,monospace">' + c.total + '</text>'; });
         svg += '<line x1="' + X(prof.budgetMax) + '" x2="' + X(prof.budgetMax) + '" y1="2" y2="' + (Hc - 18) + '" stroke="#B26A00" stroke-dasharray="3 3"/><text x="' + X(prof.budgetMax) + '" y="' + (Hc - 6) + '" text-anchor="middle" font-size="10" fill="#B26A00" font-family="system-ui,sans-serif">Budget ₹' + prof.budgetMax + ' L</text></svg>';
         var crits = prof.priorities.concat(isInv() ? ['demand', 'growth'] : ['budget']).filter(function (k, i, a) { return a.indexOf(k) === i && S[0].cr[k]; }).slice(0, 4);
         var cw = 230 / S.length, mH = crits.length * 34 + 30;
         var mtx = '<svg viewBox="0 0 340 ' + mH + '" class="chart" role="img" aria-label="Trade-off matrix: how each home scores on your priorities">';
-        S.forEach(function (r, j) { mtx += '<text x="' + (110 + cw * j + cw / 2) + '" y="12" text-anchor="middle" font-size="10" fill="#5F6368" font-family="system-ui,sans-serif">' + esc(NM(r.p).split(' ')[0]) + '</text>'; });
+        S.forEach(function (r, j) { mtx += '<text x="' + (110 + cw * j + cw / 2) + '" y="12" text-anchor="middle" font-size="10" fill="#6f6b61" font-family="system-ui,sans-serif">' + esc(NM(r.p).split(' ')[0]) + '</text>'; });
         crits.forEach(function (k, i) {
           var y = 34 + i * 34, best = S.slice().sort(function (a, b) { return (b.cr[k].s || 0) - (a.cr[k].s || 0); })[0];
-          mtx += '<text x="0" y="' + (y + 4) + '" font-size="11" fill="#1F2328" font-family="system-ui,sans-serif">' + DR.CRITERIA[k] + '</text><line x1="110" x2="340" y1="' + (y + 17) + '" y2="' + (y + 17) + '" stroke="#E4E4E4"/>';
-          S.forEach(function (r, j) { var s = r.cr[k].s, cx = 110 + cw * j + cw / 2; mtx += s == null ? '<circle cx="' + cx + '" cy="' + y + '" r="8" fill="none" stroke="#6B6B6B" stroke-dasharray="2 2"/>' : '<circle cx="' + cx + '" cy="' + y + '" r="' + (3 + s * 8) + '" fill="#252C49" opacity="' + (r === best ? 1 : 0.35) + '"/>'; });
+          mtx += '<text x="0" y="' + (y + 4) + '" font-size="11" fill="#201515" font-family="system-ui,sans-serif">' + DR.CRITERIA[k] + '</text><line x1="110" x2="340" y1="' + (y + 17) + '" y2="' + (y + 17) + '" stroke="#e4e0d5"/>';
+          S.forEach(function (r, j) { var s = r.cr[k].s, cx = 110 + cw * j + cw / 2; mtx += s == null ? '<circle cx="' + cx + '" cy="' + y + '" r="8" fill="none" stroke="#6B6B6B" stroke-dasharray="2 2"/>' : '<circle cx="' + cx + '" cy="' + y + '" r="' + (3 + s * 8) + '" fill="#36342e" opacity="' + (r === best ? 1 : 0.35) + '"/>'; });
         });
         mtx += '</svg>';
         var leaders = crits.map(function (k) { var b = S.slice().sort(function (a, c) { return (c.cr[k].s || 0) - (a.cr[k].s || 0); })[0]; return '<b>' + esc(NM(b.p)) + '</b> leads on ' + DR.CRITERIA[k].toLowerCase(); });
@@ -564,8 +564,8 @@
       if (isInv()) {
         var Y = res.pass.slice().sort(function (a, b) { return ((E.rent(b.p) || {}).yield || -1) - ((E.rent(a.p) || {}).yield || -1); }).slice(0, 6), yH = Y.length * 26 + 34, yx = function (v) { return 110 + v / 6 * 215; };
         var ych = '<svg viewBox="0 0 340 ' + yH + '" class="chart" role="img" aria-label="Estimated gross rental yield range per home">';
-        Y.forEach(function (r, i) { var y = 14 + i * 26, x = E.rent(r.p); ych += '<text x="0" y="' + (y + 4) + '" font-size="11" fill="#1F2328" font-family="system-ui,sans-serif">' + esc(NM(r.p).split(' ')[0]) + '</text>' + (x ? '<line x1="' + yx(x.ylo) + '" x2="' + yx(x.yhi) + '" y1="' + y + '" y2="' + y + '" stroke="#252C49" stroke-width="6" stroke-linecap="round" opacity=".35"/><circle cx="' + yx(x.yield) + '" cy="' + y + '" r="5" fill="#252C49"/><text x="' + (yx(x.yhi) + 8) + '" y="' + (y + 4) + '" font-size="10" fill="#5F6368" font-family="ui-monospace,monospace">' + x.yield + '%</text>' : '<text x="110" y="' + (y + 4) + '" font-size="10" fill="#5F6368" font-family="system-ui,sans-serif">No rental evidence (unknown)</text>'); });
-        [0, 2, 4, 6].forEach(function (m) { ych += '<text x="' + yx(m) + '" y="' + (yH - 8) + '" text-anchor="middle" font-size="9" fill="#5F6368" font-family="ui-monospace,monospace">' + m + '%</text>'; });
+        Y.forEach(function (r, i) { var y = 14 + i * 26, x = E.rent(r.p); ych += '<text x="0" y="' + (y + 4) + '" font-size="11" fill="#201515" font-family="system-ui,sans-serif">' + esc(NM(r.p).split(' ')[0]) + '</text>' + (x ? '<line x1="' + yx(x.ylo) + '" x2="' + yx(x.yhi) + '" y1="' + y + '" y2="' + y + '" stroke="#36342e" stroke-width="6" stroke-linecap="round" opacity=".35"/><circle cx="' + yx(x.yield) + '" cy="' + y + '" r="5" fill="#36342e"/><text x="' + (yx(x.yhi) + 8) + '" y="' + (y + 4) + '" font-size="10" fill="#6f6b61" font-family="ui-monospace,monospace">' + x.yield + '%</text>' : '<text x="110" y="' + (y + 4) + '" font-size="10" fill="#6f6b61" font-family="system-ui,sans-serif">No rental evidence (unknown)</text>'); });
+        [0, 2, 4, 6].forEach(function (m) { ych += '<text x="' + yx(m) + '" y="' + (yH - 8) + '" text-anchor="middle" font-size="9" fill="#6f6b61" font-family="ui-monospace,monospace">' + m + '%</text>'; });
         ych += '</svg>';
         var topY = Y.filter(function (r) { return E.rent(r.p); })[0], ready = res.pass.filter(function (r) { return r.p.stage === 'Ready to move'; }).length;
         h += '<section class="ins sec" id="ins-loc">' + secHead('activity', 'Rental & demand', 'From simulated comparable listings · estimates, not returns') +
@@ -576,15 +576,15 @@
       var L = res.focus.slice(0, 5), cm = prof.commuteMax, ax = function (m) { return 110 + m / 75 * 225; }, lH = L.length * 26 + 34;
       var dots = '<svg viewBox="0 0 340 ' + lH + '" class="chart" role="img" aria-label="Peak commute minutes for each person, per home">';
       dots += '<rect x="' + ax(0) + '" y="0" width="' + (ax(cm) - ax(0)) + '" height="' + (lH - 26) + '" fill="#2E7D5B" opacity=".06"/><line x1="' + ax(cm) + '" x2="' + ax(cm) + '" y1="0" y2="' + (lH - 26) + '" stroke="#2E7D5B" stroke-dasharray="3 3"/>';
-      L.forEach(function (r, i) { var y = 14 + i * 26, a = r.p.commute.office1, b = r.p.commute.office2; dots += '<text x="0" y="' + (y + 4) + '" font-size="11" fill="#1F2328" font-family="system-ui,sans-serif">' + esc(NM(r.p).split(' ')[0]) + '</text><line x1="' + ax(Math.min(a, b)) + '" x2="' + ax(Math.max(a, b)) + '" y1="' + y + '" y2="' + y + '" stroke="#252C49" stroke-opacity=".35" stroke-width="2"/><circle cx="' + ax(a) + '" cy="' + y + '" r="5" fill="#252C49"/><circle cx="' + ax(b) + '" cy="' + y + '" r="5" fill="#FAFAFA" stroke="#252C49" stroke-width="2"/>'; });
-      [0, 15, 30, 45, 60, 75].forEach(function (m) { dots += '<text x="' + ax(m) + '" y="' + (lH - 8) + '" text-anchor="middle" font-size="9" fill="#5F6368" font-family="ui-monospace,monospace">' + m + '</text>'; });
+      L.forEach(function (r, i) { var y = 14 + i * 26, a = r.p.commute.office1, b = r.p.commute.office2; dots += '<text x="0" y="' + (y + 4) + '" font-size="11" fill="#201515" font-family="system-ui,sans-serif">' + esc(NM(r.p).split(' ')[0]) + '</text><line x1="' + ax(Math.min(a, b)) + '" x2="' + ax(Math.max(a, b)) + '" y1="' + y + '" y2="' + y + '" stroke="#36342e" stroke-opacity=".35" stroke-width="2"/><circle cx="' + ax(a) + '" cy="' + y + '" r="5" fill="#36342e"/><circle cx="' + ax(b) + '" cy="' + y + '" r="5" fill="#fffefb" stroke="#36342e" stroke-width="2"/>'; });
+      [0, 15, 30, 45, 60, 75].forEach(function (m) { dots += '<text x="' + ax(m) + '" y="' + (lH - 8) + '" text-anchor="middle" font-size="9" fill="#6f6b61" font-family="ui-monospace,monospace">' + m + '</text>'; });
       dots += '</svg>';
       var balanced = L.slice().sort(function (a, b) { return Math.max(a.p.commute.office1, a.p.commute.office2) - Math.max(b.p.commute.office1, b.p.commute.office2); })[0];
       var nearSchool = L.filter(function (r) { return r.p.schools.some(function (s) { return s.km <= 1; }); }).length;
       var near = prof.places.map(function (pl) { return pl.label.split(' · ')[0]; });
       h += '<section class="ins sec" id="ins-loc">' + secHead('pin', 'Location intelligence', 'Commute and neighbourhood, from estimated and sourced data') +
         '<p class="finding"><b class="kf">' + esc(NM(balanced.p)) + '</b> gives the most balanced commute: neither of you travels more than ' + Math.max(balanced.p.commute.office1, balanced.p.commute.office2) + ' min at peak.</p>' +
-        '<div class="card" style="margin-top:.75rem"><div class="caps">Peak commute (minutes)</div>' + dots + '<div class="legend-row"><span><i style="background:#252C49"></i>' + esc(near[0]) + '</span><span><i style="background:#FAFAFA;border:2px solid #252C49;box-sizing:border-box"></i>' + esc(near[1]) + '</span><span><i style="background:#2E7D5B;opacity:.4;border-radius:2px"></i>Within your ' + cm + '-min limit</span></div></div>' +
+        '<div class="card" style="margin-top:.75rem"><div class="caps">Peak commute (minutes)</div>' + dots + '<div class="legend-row"><span><i style="background:#36342e"></i>' + esc(near[0]) + '</span><span><i style="background:#fffefb;border:2px solid #36342e;box-sizing:border-box"></i>' + esc(near[1]) + '</span><span><i style="background:#2E7D5B;opacity:.4;border-radius:2px"></i>Within your ' + cm + '-min limit</span></div></div>' +
         '<div class="stats" style="margin-top:.75rem">' + statBox(nearSchool + ' of ' + L.length, 'homes with a school within 1 km') + statBox(L.filter(function (r) { return r.p.transit.km <= 0.5; }).length + ' of ' + L.length, 'homes with transit within 500 m') + '</div>' +
         '<p class="xs muted" style="margin-top:.5rem">Commute times are estimates. School and transit distances are straight-line and sourced from simulated map data. Open any home\'s Map view for detail.</p></section>';
       }
@@ -625,9 +625,9 @@
     var pts = DR.PROPERTIES.filter(function (p) { return p.carpet; }).map(function (p) { return { p: p, v: Math.round(p.price * 1e5 / p.carpet) }; }).sort(function (a, b) { return a.v - b.v; });
     var lo = pts[0].v, hi = pts[pts.length - 1].v, med = pts[Math.floor(pts.length / 2)].v, px = function (v) { return 14 + (v - lo) / (hi - lo) * 312; };
     var focusIds = prof ? res.focus.map(function (r) { return r.p.id; }) : [];
-    var strip = '<svg viewBox="0 0 340 64" class="chart" role="img" aria-label="Price per square foot of carpet across researched homes"><line x1="14" x2="326" y1="26" y2="26" stroke="#E4E4E4" stroke-width="2"/><line x1="' + px(med) + '" x2="' + px(med) + '" y1="12" y2="40" stroke="#5F6368" stroke-dasharray="2 2"/>' +
-      pts.map(function (x) { var f = focusIds.indexOf(x.p.id) >= 0; return '<circle cx="' + px(x.v) + '" cy="26" r="' + (f ? 6 : 4.5) + '" fill="' + (f ? '#252C49' : '#FAFAFA') + '" stroke="#252C49" stroke-width="1.5"><title>' + esc(NM(x.p)) + ': ₹' + x.v.toLocaleString('en-IN') + '/sq ft</title></circle>'; }).join('') +
-      '<text x="14" y="58" font-size="9.5" fill="#5F6368" font-family="ui-monospace,monospace">₹' + lo.toLocaleString('en-IN') + '</text><text x="' + px(med) + '" y="58" text-anchor="middle" font-size="9.5" fill="#5F6368" font-family="ui-monospace,monospace">median ₹' + med.toLocaleString('en-IN') + '</text><text x="326" y="58" text-anchor="end" font-size="9.5" fill="#5F6368" font-family="ui-monospace,monospace">₹' + hi.toLocaleString('en-IN') + '</text></svg>';
+    var strip = '<svg viewBox="0 0 340 64" class="chart" role="img" aria-label="Price per square foot of carpet across researched homes"><line x1="14" x2="326" y1="26" y2="26" stroke="#e4e0d5" stroke-width="2"/><line x1="' + px(med) + '" x2="' + px(med) + '" y1="12" y2="40" stroke="#6f6b61" stroke-dasharray="2 2"/>' +
+      pts.map(function (x) { var f = focusIds.indexOf(x.p.id) >= 0; return '<circle cx="' + px(x.v) + '" cy="26" r="' + (f ? 6 : 4.5) + '" fill="' + (f ? '#36342e' : '#fffefb') + '" stroke="#36342e" stroke-width="1.5"><title>' + esc(NM(x.p)) + ': ₹' + x.v.toLocaleString('en-IN') + '/sq ft</title></circle>'; }).join('') +
+      '<text x="14" y="58" font-size="9.5" fill="#6f6b61" font-family="ui-monospace,monospace">₹' + lo.toLocaleString('en-IN') + '</text><text x="' + px(med) + '" y="58" text-anchor="middle" font-size="9.5" fill="#6f6b61" font-family="ui-monospace,monospace">median ₹' + med.toLocaleString('en-IN') + '</text><text x="326" y="58" text-anchor="end" font-size="9.5" fill="#6f6b61" font-family="ui-monospace,monospace">₹' + hi.toLocaleString('en-IN') + '</text></svg>';
     h += '<section class="ins sec">' + secHead('activity', 'Market & investment', 'Descriptive only, from the ' + pts.length + ' researched homes with a known carpet area') +
       '<div class="card" style="margin-top:.75rem"><div class="caps">₹ per sq ft of carpet area</div>' + strip + '<p class="xs muted">' + (prof ? 'Filled dots are your recommended homes. ' : '') + 'This is the spread in our simulated dataset, not market data.</p></div>' +
       '<p class="small muted" style="margin-top:.75rem">' + ((prof && prof.intent === 'invest') ? 'Use price per sq ft with rent and delivery risk, not on its own. Liquidity and resale data aren\'t covered in this prototype. ' : 'You are buying a home to live in. Switch to an investment profile in onboarding to see rent and yield. ') + 'We will never show price-appreciation forecasts as fact.</p></section>';
@@ -758,19 +758,19 @@
     var ra = hash(p.road) * Math.PI / 180, dx = Math.cos(ra) * 400, dy = Math.sin(ra) * 400;
     out += '<rect width="' + W + '" height="' + H + '" fill="#F3F0EA"/>';
     [[25, 'Lake'], [200, 'Park']].forEach(function (b, i) { var a = (hash(p.id + b[1]) + i * 140) * Math.PI / 180; out += '<ellipse cx="' + (cx + Math.cos(a) * 120) + '" cy="' + (cy + Math.sin(a) * 105) + '" rx="' + (34 + i * 8) + '" ry="22" fill="' + (i ? '#2E7D5B' : '#4A6A8A') + '" opacity=".1"/>'; });
-    [ra + 1.2, ra + 2.3].forEach(function (a) { out += '<line x1="' + (cx - Math.cos(a) * 400) + '" y1="' + (cy - Math.sin(a) * 400) + '" x2="' + (cx + Math.cos(a) * 400) + '" y2="' + (cy + Math.sin(a) * 400) + '" stroke="#FAFAFA" stroke-width="5"/>'; });
-    out += '<line x1="' + (cx - dx) + '" y1="' + (cy - dy) + '" x2="' + (cx + dx) + '" y2="' + (cy + dy) + '" stroke="#E4E4E4" stroke-width="14"/><line x1="' + (cx - dx) + '" y1="' + (cy - dy) + '" x2="' + (cx + dx) + '" y2="' + (cy + dy) + '" stroke="#FAFAFA" stroke-width="10"/>';
+    [ra + 1.2, ra + 2.3].forEach(function (a) { out += '<line x1="' + (cx - Math.cos(a) * 400) + '" y1="' + (cy - Math.sin(a) * 400) + '" x2="' + (cx + Math.cos(a) * 400) + '" y2="' + (cy + Math.sin(a) * 400) + '" stroke="#fffefb" stroke-width="5"/>'; });
+    out += '<line x1="' + (cx - dx) + '" y1="' + (cy - dy) + '" x2="' + (cx + dx) + '" y2="' + (cy + dy) + '" stroke="#e4e0d5" stroke-width="14"/><line x1="' + (cx - dx) + '" y1="' + (cy - dy) + '" x2="' + (cx + dx) + '" y2="' + (cy + dy) + '" stroke="#fffefb" stroke-width="10"/>';
     var lx = cx + Math.cos(ra) * 120, ly = cy + Math.sin(ra) * 120, deg = (ra * 180 / Math.PI) % 180; if (deg > 90) deg -= 180; if (deg < -90) deg += 180;
-    out += '<text x="' + lx + '" y="' + ly + '" dy="3.5" text-anchor="middle" font-size="9.5" fill="#5F6368" font-family="system-ui,sans-serif" transform="rotate(' + deg + ' ' + lx + ' ' + ly + ')">' + esc(p.road) + '</text>';
-    [1, 2, 3].forEach(function (k) { out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + k * K + '" fill="none" stroke="#5F6368" stroke-opacity=".28" stroke-dasharray="3 4"/><text x="' + (cx + 4) + '" y="' + (cy - k * K - 4) + '" font-size="9" fill="#5F6368" font-family="ui-monospace,monospace">' + k + ' km</text>'; });
+    out += '<text x="' + lx + '" y="' + ly + '" dy="3.5" text-anchor="middle" font-size="9.5" fill="#6f6b61" font-family="system-ui,sans-serif" transform="rotate(' + deg + ' ' + lx + ' ' + ly + ')">' + esc(p.road) + '</text>';
+    [1, 2, 3].forEach(function (k) { out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + k * K + '" fill="none" stroke="#6f6b61" stroke-opacity=".28" stroke-dasharray="3 4"/><text x="' + (cx + 4) + '" y="' + (cy - k * K - 4) + '" font-size="9" fill="#6f6b61" font-family="ui-monospace,monospace">' + k + ' km</text>'; });
     vis.forEach(function (x) {
       var a = hash(x.n + p.id) * Math.PI / 180, rr = Math.min(x.km, 3.4) * K, px = cx + Math.cos(a) * rr, py = cy + Math.sin(a) * rr, c = MAPCAT[x.cat], sel = ui.poi === x.id;
-      out += '<g class="poi" data-a="poi" data-v="' + x.id + '" tabindex="0" role="button" aria-label="' + esc(x.n + ', ' + x.km + ' km') + '">' + (x.cat === 'dev' ? '<rect x="' + (px - 7) + '" y="' + (py - 7) + '" width="14" height="14" rx="3" fill="' + c[1] + '" stroke="#FAFAFA" stroke-width="2" stroke-dasharray="' + (sel ? '0' : '3 2') + '"/>' : '<circle cx="' + px + '" cy="' + py + '" r="' + (sel ? 9 : 7) + '" fill="' + c[1] + '" stroke="#FAFAFA" stroke-width="2"/>') + '<circle cx="' + px + '" cy="' + py + '" r="16" fill="transparent"/></g>';
-      if (sel) { var tw = Math.min(220, x.n.length * 5.6 + 60), tx = Math.max(6, Math.min(W - tw - 6, px - tw / 2)), ty = py - 38 < 4 ? py + 14 : py - 38; out += '<rect x="' + tx + '" y="' + ty + '" width="' + tw + '" height="24" rx="6" fill="#1F2328"/><text x="' + (tx + tw / 2) + '" y="' + (ty + 16) + '" text-anchor="middle" font-size="10.5" fill="#FAFAFA" font-family="system-ui,sans-serif">' + esc(x.n) + ' · ' + x.km + ' km</text>'; }
+      out += '<g class="poi" data-a="poi" data-v="' + x.id + '" tabindex="0" role="button" aria-label="' + esc(x.n + ', ' + x.km + ' km') + '">' + (x.cat === 'dev' ? '<rect x="' + (px - 7) + '" y="' + (py - 7) + '" width="14" height="14" rx="3" fill="' + c[1] + '" stroke="#fffefb" stroke-width="2" stroke-dasharray="' + (sel ? '0' : '3 2') + '"/>' : '<circle cx="' + px + '" cy="' + py + '" r="' + (sel ? 9 : 7) + '" fill="' + c[1] + '" stroke="#fffefb" stroke-width="2"/>') + '<circle cx="' + px + '" cy="' + py + '" r="16" fill="transparent"/></g>';
+      if (sel) { var tw = Math.min(220, x.n.length * 5.6 + 60), tx = Math.max(6, Math.min(W - tw - 6, px - tw / 2)), ty = py - 38 < 4 ? py + 14 : py - 38; out += '<rect x="' + tx + '" y="' + ty + '" width="' + tw + '" height="24" rx="6" fill="#201515"/><text x="' + (tx + tw / 2) + '" y="' + (ty + 16) + '" text-anchor="middle" font-size="10.5" fill="#fffefb" font-family="system-ui,sans-serif">' + esc(x.n) + ' · ' + x.km + ' km</text>'; }
     });
-    out += '<circle cx="' + cx + '" cy="' + cy + '" r="13" fill="#252C49" stroke="#FAFAFA" stroke-width="3"/><path d="M' + (cx - 5) + ' ' + (cy + 1) + 'l5-5 5 5v5h-10z" fill="#FAFAFA"/>';
-    out += '<rect x="' + (cx - 60) + '" y="' + (cy + 18) + '" width="120" height="18" rx="5" fill="#FAFAFA" opacity=".95"/><text x="' + cx + '" y="' + (cy + 30.5) + '" text-anchor="middle" font-size="10" font-weight="600" fill="#1F2328" font-family="system-ui,sans-serif">' + esc(NM(p)) + '</text>';
-    out += '<rect x="8" y="8" width="128" height="18" rx="5" fill="#FAFAFA" opacity=".95"/><text x="72" y="20.5" text-anchor="middle" font-size="9.5" fill="#5F6368" font-family="system-ui,sans-serif">Schematic demo map</text>';
+    out += '<circle cx="' + cx + '" cy="' + cy + '" r="13" fill="#36342e" stroke="#fffefb" stroke-width="3"/><path d="M' + (cx - 5) + ' ' + (cy + 1) + 'l5-5 5 5v5h-10z" fill="#fffefb"/>';
+    out += '<rect x="' + (cx - 60) + '" y="' + (cy + 18) + '" width="120" height="18" rx="5" fill="#fffefb" opacity=".95"/><text x="' + cx + '" y="' + (cy + 30.5) + '" text-anchor="middle" font-size="10" font-weight="600" fill="#201515" font-family="system-ui,sans-serif">' + esc(NM(p)) + '</text>';
+    out += '<rect x="8" y="8" width="128" height="18" rx="5" fill="#fffefb" opacity=".95"/><text x="72" y="20.5" text-anchor="middle" font-size="9.5" fill="#6f6b61" font-family="system-ui,sans-serif">Schematic demo map</text>';
     var counts = {}; pts.forEach(function (x) { counts[x.cat] = (counts[x.cat] || 0) + 1; });
     var chips = '<div class="hscroll" style="margin-top:1rem"><button class="chip ' + (f === 'all' ? 'on' : '') + '" data-a="mapf" data-v="all">All · ' + pts.length + '</button>' + Object.keys(MAPCAT).filter(function (k) { return counts[k]; }).map(function (k) { return '<button class="chip ' + (f === k ? 'on' : '') + '" data-a="mapf" data-v="' + k + '">' + ic(MAPCAT[k][2], 'sm') + MAPCAT[k][0] + ' · ' + counts[k] + '</button>'; }).join('') + '</div>';
     var list = vis.slice().sort(function (a, b) { return a.km - b.km; }).map(function (x) { var c = MAPCAT[x.cat]; return '<div class="near ' + (ui.poi === x.id ? 'sel' : '') + '" data-a="poi" data-v="' + x.id + '"><span class="dot2" style="background:' + c[1] + (x.cat === 'dev' ? ';border-radius:3px' : '') + '"></span><span style="min-width:0"><span>' + esc(x.n) + '</span><span class="xs muted" style="display:block">' + ({ school: 'School', hospital: 'Hospital', transit: 'Transit', facility: 'Facility', dev: 'Development' })[x.cat] + (x.stage ? ' · ' + x.stage : '') + '</span></span><span class="d">' + x.km + ' km</span></div>'; }).join('');
@@ -1113,7 +1113,7 @@
       case 'copyEmail': (navigator.clipboard ? navigator.clipboard.writeText('support@example.com') : Promise.reject()).then(function () { toast('Email address copied.'); }, function () { toast('Copy isn\'t available here. Select the address instead.'); }); break;
       case 'copyData': var dump = JSON.stringify({ account: acct(), profile: st.profile, shortlist: st.shortlist, theme: st.theme || 'light', notifications: nprefs() }, null, 2); (navigator.clipboard ? navigator.clipboard.writeText(dump) : Promise.reject()).then(function () { toast('Your data was copied as JSON.'); }, function () { sheet('Your data', '<pre class="mono" style="white-space:pre-wrap;user-select:all;font-size:.75rem">' + esc(dump) + '</pre>'); }); break;
       case 'clearChat': st.chat = []; save(); render(); toast('Advisor chat cleared.'); break;
-      case 'askDelete': sheet('Delete all data?', '<p class="small">This removes your profile, shortlist, notes and settings from this device. It can\'t be undone.</p><div style="display:grid;gap:.5rem;margin-top:1.25rem"><button class="btn block" style="background:var(--danger);color:#FFFFFF" data-a="reset">Delete everything</button><button class="btn ghost block" data-a="close">Cancel</button></div>'); break;
+      case 'askDelete': sheet('Delete all data?', '<p class="small">This removes your profile, shortlist, notes and settings from this device. It can\'t be undone.</p><div style="display:grid;gap:.5rem;margin-top:1.25rem"><button class="btn block" style="background:var(--danger);color:#fffefb" data-a="reset">Delete everything</button><button class="btn ghost block" data-a="close">Cancel</button></div>'); break;
       case 'askLogout': sheet('Log out?', '<p class="small">There are no server accounts in this prototype, so logging out clears your profile, shortlist and settings from this device.</p><div style="display:grid;gap:.5rem;margin-top:1.25rem"><button class="btn primary block" data-a="reset">Log out</button><button class="btn ghost block" data-a="close">Cancel</button></div>'); break;
       case 'confirmAssumed': st.assumedOk = true; save(); render(); toast('Thanks. Your assumed settings are now confirmed.'); break;
       case 'poi': ui.poi = ui.poi === v ? null : v; render(); break;
