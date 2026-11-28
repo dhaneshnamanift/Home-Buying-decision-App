@@ -1,4 +1,6 @@
-# Home Buying Decision Room (hackathon prototype)
+# Nestwise (hackathon prototype)
+
+*Find less. Know more. Decide better.*
 
 **Live demo:** https://home-buying-decision-app-app.vercel.app
 

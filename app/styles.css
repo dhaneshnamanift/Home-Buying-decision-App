@@ -805,3 +805,11 @@ h1.h, h2.h { letter-spacing: -.025em; }
 .nav a.on .badge { background: #FFFFFF; color: var(--cta); box-shadow: none; }
 :root[data-theme="dark"] .nav a.on .badge { background: var(--ink); color: var(--page); }
 .nav .badge { top: 3px; left: calc(50% + 9px); }
+
+/* Brand: Nestwise wordmark + mark */
+.brand { display: inline-flex; align-items: center; gap: .5rem; font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
+.top .title.brand { display: inline-flex; font-size: 1.125rem; }
+.brand-mark { display: inline-grid; place-items: center; flex: none; border-radius: 30%; background: var(--cta); color: #FFFFFF; }
+.brand-mark svg { width: 62%; height: 62%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.welcome-brand { font-size: 1.25rem; margin-bottom: 1rem; }
+.rail-brand { font-size: 1.5rem; margin-bottom: 1rem; }

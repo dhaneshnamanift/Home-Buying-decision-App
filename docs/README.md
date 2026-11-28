@@ -1,4 +1,4 @@
-# Home Buying Decision Room — Documentation Index
+# Nestwise (formerly "Home Buying Decision Room"): Documentation Index
 
 **Phase:** 1 — Product understanding, research & documentation (no application code yet).
 **Workspace status (inspected 2026-11-24):** `D:\DHANESH\property_search app` was empty. There's no existing repository, framework, dependencies or `design.md`. This `docs/` folder is the only content.

@@ -6,8 +6,8 @@ $dist = Join-Path $root 'dist'
 New-Item -ItemType Directory -Force $dist | Out-Null
 $read = { param($n) [IO.File]::ReadAllText((Join-Path $app $n)) }
 $out = @"
-<title>Home Buying Decision Room</title>
-<meta name="description" content="A research and decision room for first-time homebuyers in Delhi NCR. All property data is simulated.">
+<title>Nestwise</title>
+<meta name="description" content="Nestwise: a research and decision app for first-time homebuyers and investors in Delhi NCR. All property data is simulated.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 $(& $read 'styles.css')

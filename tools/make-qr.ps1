@@ -83,10 +83,10 @@ $g.FillPath((New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromA
 $qpx = [Math]::Floor(760 / ($n + 8)); $qs = ($n + 8) * $qpx; $qx = [int](($W - $qs) / 2); $qy = 40 + [int](($bh - $qs) / 2)
 $g.FillRectangle([System.Drawing.Brushes]::White, $qx, $qy, $qs, $qs); Draw-Qr $g ($qx + 4 * $qpx) ($qy + 4 * $qpx) $qpx
 $fmt = New-Object System.Drawing.StringFormat; $fmt.Alignment = 'Center'
-$g.DrawString('Home Buying Decision Room', (New-Object System.Drawing.Font('Segoe UI', 30, [System.Drawing.FontStyle]::Bold)), (New-Object System.Drawing.SolidBrush $ink), (New-Object System.Drawing.RectangleF(0, 1010, $W, 60)), $fmt)
+$g.DrawString('Nestwise', (New-Object System.Drawing.Font('Segoe UI', 30, [System.Drawing.FontStyle]::Bold)), (New-Object System.Drawing.SolidBrush $ink), (New-Object System.Drawing.RectangleF(0, 1010, $W, 60)), $fmt)
 $muted = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(107, 110, 102))
 $g.DrawString(($Url -replace '^https://', ''), (New-Object System.Drawing.Font('Segoe UI', 17)), $muted, (New-Object System.Drawing.RectangleF(0, 1080, $W, 40)), $fmt)
-$g.DrawString('Scan to open the live prototype', (New-Object System.Drawing.Font('Segoe UI', 14)), $muted, (New-Object System.Drawing.RectangleF(0, 1130, $W, 40)), $fmt)
+$g.DrawString('Find less. Know more. Decide better.  Scan to open the live prototype', (New-Object System.Drawing.Font('Segoe UI', 14)), $muted, (New-Object System.Drawing.RectangleF(0, 1130, $W, 40)), $fmt)
 $g.Dispose(); $card.Save((Join-Path $out 'qr-card.png'), [System.Drawing.Imaging.ImageFormat]::Png); $card.Dispose()
 "QR version: $(($n - 17) / 4) ($n x $n modules), level M, link: $Url"
 "Saved: $(Join-Path $out 'qr-code.png')"

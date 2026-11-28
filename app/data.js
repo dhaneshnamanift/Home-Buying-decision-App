@@ -1,4 +1,4 @@
-/* Home Buying Decision Room: SIMULATED seed dataset.
+/* Nestwise: SIMULATED seed dataset.
    Every project, builder, document, registry record and development below is FICTIONAL.
    Locality names are real Delhi NCR areas, used only for geographic context.
    Demo "today" = 2026-11-24. */

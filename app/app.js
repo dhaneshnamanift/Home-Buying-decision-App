@@ -1,4 +1,4 @@
-/* Home Buying Decision Room: UI layer (no build step, no dependencies). */
+/* Nestwise: UI layer (no build step, no dependencies). */
 (function () {
   var E = DR.engine;
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -192,7 +192,7 @@
 
   R.welcome = function () {
     return { nav: false, html: '<div class="ob enter"><div class="welcome-hero">' + photo(DR.PROPERTIES[5], 280) + '</div>' +
-      '<div class="sec"><span class="demo-tag">DEMO · ALL PROPERTY DATA SIMULATED</span><h1 class="h" style="margin-top:1rem">Find less.<br>Know more.<br>Decide better.</h1>' +
+      '<div class="sec"><div class="brand welcome-brand">' + logo(32) + 'Nestwise</div><span class="demo-tag">DEMO · ALL PROPERTY DATA SIMULATED</span><h1 class="h" style="margin-top:1rem">Find less.<br>Know more.<br>Decide better.</h1>' +
       '<p class="muted" style="margin-top:1rem">Tell us what your family needs. We research every home, show what is verified and what isn\'t, and tell you what to do next: visit, investigate or walk away.</p></div>' +
       '<div class="grow"></div><div style="display:grid;gap:.5rem;margin:2rem 0 1rem"><button class="btn primary block" data-go="#ob-1">Get started ' + ic('arrow') + '</button><button class="btn ghost block" data-a="guest">Explore first</button></div></div>' };
   };
@@ -226,7 +226,7 @@
           row('Investment goal', 'goal', [['rental', 'Rental income'], ['appreciation', 'Capital appreciation'], ['both', 'Both']], '"both"') +
           row('Property status', 'status', [['ready', 'Ready to move'], ['uc', 'Under construction'], ['both', 'Either']], '"either"') +
           row('Investment horizon', 'horizon', [[3, '3 years'], [5, '5 years'], [10, '10+ years']], '5 years') +
-          '<p class="xs muted" style="margin-top:1.25rem">We show estimates with their method and never forecast prices.</p><div class="grow"></div><button class="btn primary block" style="margin:2rem 0 1rem" data-a="finishInv">Build my investment room</button>';
+          '<p class="xs muted" style="margin-top:1.25rem">We show estimates with their method and never forecast prices.</p><div class="grow"></div><button class="btn primary block" style="margin:2rem 0 1rem" data-a="finishInv">Find investment homes</button>';
       }
     } else if (step === 2) {
       var pr = d.parsed;
@@ -243,7 +243,7 @@
       body = '<h2 class="h">What matters most?</h2><p class="muted small" style="margin:.5rem 0 1.25rem">Tap up to 3 in order of importance. Your top priority carries the most weight.</p><div class="rank">' +
         E.LIVE_KEYS.map(function (k) { var i = d.priorities.indexOf(k); return '<button class="' + (i >= 0 ? 'on' : '') + '" data-a="prio" data-v="' + k + '"><span class="n">' + (i >= 0 ? i + 1 : '') + '</span>' + DR.CRITERIA[k] + '</button>'; }).join('') +
         '</div><p class="xs muted" style="margin-top:1rem">Important places: ' + esc(((d.parsed && d.parsed.prof.places) || DR.DEMO_PROFILE.places).map(function (p) { return p.label; }).join(' · ')) + '</p>' +
-        '<div class="grow"></div><button class="btn primary block" style="margin:2rem 0 1rem" data-a="finish"' + (d.priorities.length ? '' : ' disabled style="opacity:.4;margin:2rem 0 1rem"') + '>Build my decision room</button>';
+        '<div class="grow"></div><button class="btn primary block" style="margin:2rem 0 1rem" data-a="finish"' + (d.priorities.length ? '' : ' disabled style="opacity:.4;margin:2rem 0 1rem"') + '>Find my homes</button>';
     }
     return { nav: false, top: back, html: '<div class="ob fade">' + steps + body + '</div>' };
   };
@@ -254,12 +254,14 @@
       var lis = document.querySelectorAll('.pipeline li'), i = 0;
       var t = setInterval(function () { if (lis[i]) lis[i].classList.add('done'); i++; if (i > lis.length) { clearInterval(t); location.hash = '#home'; } }, 420);
     }, 50);
-    return { nav: false, html: '<div style="padding-top:4rem"><h2 class="h">Building your decision room</h2><ul class="pipeline" style="margin-top:1.5rem">' + steps.map(function (s) { return '<li>' + ic('checkCircle') + s + '</li>'; }).join('') + '</ul><div class="skel" style="height:72px;margin-top:2rem"></div><div class="skel" style="height:140px;margin-top:.75rem"></div></div>' };
+    return { nav: false, html: '<div style="padding-top:4rem"><h2 class="h">Researching homes for you</h2><ul class="pipeline" style="margin-top:1.5rem">' + steps.map(function (s) { return '<li>' + ic('checkCircle') + s + '</li>'; }).join('') + '</ul><div class="skel" style="height:72px;margin-top:2rem"></div><div class="skel" style="height:140px;margin-top:.75rem"></div></div>' };
   };
 
+  /* Nestwise mark: house with a tick (choosing wisely) */
+  function logo(sz) { return '<span class="brand-mark" style="width:' + sz + 'px;height:' + sz + 'px" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v8.5h11V10"/><path d="m9.4 14.4 1.9 1.9 3.4-3.6"/></svg></span>'; }
   function topBar(title, extra) {
     var n = unread();
-    return '<div class="top"><span class="title">' + title + '</span><span class="demo-tag">DEMO DATA</span>' + (extra || '') +
+    return '<div class="top"><span class="title' + (title === 'Nestwise' ? ' brand' : '') + '">' + (title === 'Nestwise' ? logo(28) : '') + title + '</span><span class="demo-tag">DEMO DATA</span>' + (extra || '') +
       '<button class="iconbtn" data-go="#notifications" aria-label="Notifications' + (n ? ', ' + n + ' unread' : '') + '">' + ic('bell') + (n ? '<span class="dot"></span>' : '') + '</button>' +
       avatar() + '</div>';
   }
@@ -276,7 +278,7 @@
     if (!st.profile) return R.guest();
     var prof = st.profile, res = E.run(prof);
     var focus = res.focus.filter(function (r) { return !st.dismissed['card-' + r.p.id]; });
-    var h = '<div class="enter" style="padding-top:.25rem"><div class="xs muted">Welcome back</div><h2 class="h" style="margin:.125rem 0 .75rem">' + (isInv() ? 'Your investment room' : 'Your decision room') + '</h2></div><button class="search-pill" data-go="#discover">' + ic('search') + 'Search locality, project or builder<span class="f">' + ic('sliders', 'sm') + '</span></button><div class="profile-strip enter">' + ic(isInv() ? 'activity' : 'user') + '<div class="t">' + (isInv()
+    var h = '<div class="enter" style="padding-top:.25rem"><div class="xs muted">Welcome back</div><h2 class="h" style="margin:.125rem 0 .75rem">' + (isInv() ? 'Your investment search' : 'Your home search') + '</h2></div><button class="search-pill" data-go="#discover">' + ic('search') + 'Search locality, project or builder<span class="f">' + ic('sliders', 'sm') + '</span></button><div class="profile-strip enter">' + ic(isInv() ? 'activity' : 'user') + '<div class="t">' + (isInv()
       ? '<b>' + lakh(prof.budgetMax) + '</b> · ' + DR.GOALS[prof.goal] + ' · ' + prof.horizon + '-yr horizon<div class="xs muted">' + DR.STATUS_PREF[prof.status] + ' · ' + (prof.localities.length ? esc(prof.localities.join(', ')) : 'All localities') + ' · ' + prof.types.join(', ') + '</div><div class="xs muted">Weighs: '
       : '<b>' + lakh(prof.budgetMax) + '</b> · ' + prof.bhk.join('–') + ' BHK · ' + esc(prof.places.map(function (p) { return p.label.split(' · ')[1]; }).join(' + ')) + '<div class="xs muted">Priorities: ') + prof.priorities.map(function (k) { return DR.CRITERIA[k]; }).join(' > ') + '</div></div><button class="iconbtn" data-a="editProfile" aria-label="Edit profile">' + ic('pencil') + '</button></div>';
     h += '<div class="sec enter" style="margin-top:1.25rem"><div class="funnel"><div><b>' + DR.PROPERTIES.length + '</b><span>homes researched</span></div><div><b>' + res.pass.length + '</b><span>meet your limits</span></div><div><b>' + res.worth.length + '</b><span>worth a visit</span></div><div><b>' + res.investigate.length + '</b><span>need checking</span></div></div></div>';
@@ -285,7 +287,7 @@
       var rx = E.relaxations(prof);
       h += '<div class="sec card empty enter"><div class="ic">' + ic('search') + '</div><h3 class="h">No homes meet every requirement</h3><p class="small muted" style="margin:.5rem 0 1rem">Your <b>' + { budget: 'budget', bhk: 'BHK choice', type: 'property type', status: 'property status choice', loc: 'locality choice' }[rx.worst] + '</b> rules out ' + rx.worstCount + ' of ' + DR.PROPERTIES.length + ' researched homes. We won\'t relax a limit without asking. Here is exactly what each change would do:</p>' +
         rx.options.map(function (o, i) { return '<button class="opt" data-a="relax" data-i="' + i + '"><span style="flex:1"><b>' + o.label + '</b><br><span class="small muted">' + (o.note || '+' + o.gain + ' home' + (o.gain > 1 ? 's' : '') + ' would qualify') + '</span></span>' + ic('right') + '</button>'; }).join('') + '</div>';
-      return { title: 'Decision Room', html: h };
+      return { title: 'Nestwise', html: h };
     }
     /* AI research insight: one grounded summary of what the research found */
     var best = res.worth.slice().sort(function (a, b) { return b.score - a.score; })[0];
@@ -339,7 +341,7 @@
     h += '<div class="sec"><div class="sec-h"><span class="caps">Location &amp; future</span></div><div class="card tap" data-go="#p-p9-future">' + ic('train') + '<h3 class="h" style="margin-top:.5rem">' + d.name + ' · ' + devStage(d) + '</h3><p class="small muted">Within 3 km of ' + Object.keys(d.near).filter(function (id) { return res.pass.some(function (r) { return r.p.id === id; }); }).length + ' of your matches. ' + d.minus + '</p><div class="xs muted" style="margin-top:.5rem">' + d.source + ' · accessed ' + d.accessed + ' · no completion guarantee</div></div></div>';
     var recent = notifs().filter(function (n) { return !n.quiet; }).slice(0, 3);
     if (recent.length) h += '<div class="sec"><div class="sec-h"><span class="caps">Recent updates</span><a class="link" href="#notifications">All notifications</a></div><div class="card" style="padding:.25rem 1rem">' + recent.map(function (n) { return '<div class="recent" data-a="openNotif" data-id="' + n.id + '">' + ic(n.icon, 'sm') + '<div style="flex:1;min-width:0"><div class="small"><b>' + esc(n.title) + '</b>' + (n.fresh ? ' <span class="xs" style="color:var(--cta-text);font-weight:600">New</span>' : '') + '</div><div class="xs muted">' + esc(n.meta) + '</div></div>' + ic('right', 'sm') + '</div>'; }).join('') + '</div></div>';
-    return { title: 'Decision Room', html: h };
+    return { title: 'Nestwise', html: h };
   };
 
   R.guest = function () {
@@ -350,7 +352,7 @@
       '<div class="sec"><div class="caps" style="margin-bottom:.5rem">Quick filters</div><div class="hscroll">' + [['ready', 'Ready to move'], ['u75', 'Under ₹75 L'], ['b3', '3 BHK'], ['transit', 'Near transit']].map(function (f) { return '<button class="chip" data-a="qf" data-v="' + f[0] + '">' + f[1] + '</button>'; }).join('') + '</div></div>' +
       '<div class="sec"><div class="sec-h"><span class="caps">Researched homes</span><a class="link" href="#discover">See all</a></div>' + all.slice(0, 3).map(function (r) { return pcard(r); }).join('') + '</div>' +
       '<div class="sec card"><h3 class="h">How we label every fact</h3><div style="display:grid;gap:.5rem;margin-top:.75rem">' + Object.keys(DR.STATUS).map(function (k) { return '<div class="small">' + badge(k) + ' <span class="muted">' + DR.STATUS[k].desc + '</span></div>'; }).join('') + '</div><p class="xs muted" style="margin-top:.75rem">We never call a whole property "verified". Each claim is checked on its own.</p></div>';
-    return { title: 'Decision Room', html: h };
+    return { title: 'Nestwise', html: h };
   };
 
   R.discover = function () {
@@ -928,7 +930,7 @@
   };
   function rail(key) {
     var n = NOTES[key] || NOTES.home;
-    return '<span class="caps">Home Buying Decision Room · prototype</span><h1 style="margin-top:.75rem">Find less.<br>Know more.<br>Decide better.</h1><p class="lede">A research and decision room for first-time buyers in Delhi NCR. All projects, builders, documents and developments are fictional and simulated. Locality names are real.</p>' +
+    return '<div class="brand rail-brand">' + logo(36) + 'Nestwise</div><span class="caps">Hackathon prototype</span><h1 style="margin-top:.75rem">Find less.<br>Know more.<br>Decide better.</h1><p class="lede">Nestwise is a research and decision app for first-time buyers in Delhi NCR. All projects, builders, documents and developments are fictional and simulated. Locality names are real.</p>' +
       '<div class="note"><span class="caps">On this screen</span><h3>' + n[0] + '</h3><p class="muted" style="font-size:.9375rem">' + n[1] + '</p></div>' +
       '<div class="note"><span class="caps">Demo story</span><ul><li>1 · Onboard with voice or "Use sample"</li><li>2 · Home → <b>Area mismatch</b> at Neelam Heights (Agent 1)</li><li>3 · Save 3 homes → Compare → "Which should we visit first?" (Agent 2)</li><li>4 · Edit budget to ₹60 L → no-match with exact relaxations</li><li>5 · "3 weeks later" → metro stage change (Agent 3)</li></ul>' +
       '<div class="row"><button class="btn primary sm" data-a="loadDemo">Load demo couple</button><button class="btn ghost sm" data-a="loadInvestor">Load demo investor</button><button class="btn ghost sm" data-a="skip">' + ic('forward', 'sm') + ' 3 weeks later</button><button class="btn ghost sm" data-a="tight">Budget ₹60 L</button><button class="btn ghost sm" data-a="reset">' + ic('reset', 'sm') + ' Reset</button></div></div>' +

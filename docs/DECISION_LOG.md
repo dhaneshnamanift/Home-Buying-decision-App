@@ -43,5 +43,7 @@ Defaults for Q1–Q7 and all proposed decisions were accepted by the user on 202
 
 | DL28 | **Cohesion rules** applied app-wide: white page; soft grey borderless cards; white inner rows and pills; dark olive only for primary CTAs and selected controls; semantic colour (green, amber, red, slate) only on small icons, dots and short labels; one shared issue note (white row, coloured icon, neutral text); light next-step pill; row lists inside grouped grey cards; Discover uses thumbnail rows like the Shortlist; Notifications have no side bars or coloured caps; Compare uses coloured text rather than tinted badges; onboarding tiles are borderless with an ink ring when selected; AI cards have no decorative edges | ✅ (user, 2026-11-28) | styles.css "Cohesion pass" |
 
+| DL29 | Product renamed **Nestwise** (from "Home Buying Decision Room"). Logo mark: a house with a tick on dark olive. Tagline kept: "Find less. Know more. Decide better." UI phrases "decision room" are retired ("Your home search", "Find my homes") | ✅ (user, 2026-11-28) | app.js, index.html |
+
 ## Open questions
 None blocking. Waiting on approval of DL19–DL20 and the go-ahead to start building.
