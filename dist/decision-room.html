@@ -730,6 +730,71 @@ h1.h, h2.h { letter-spacing: -.025em; }
 .sl-note-a { flex: none; font-size: .75rem; font-weight: 600; color: var(--ink-muted); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--tint-200); }
 .sl-page .sl-foot { margin-top: .625rem; }
 
+/* ======================================================================
+   Cohesion pass (2026-11-28): one language across every screen.
+   White page · soft grey borderless cards · white inner rows/pills ·
+   dark olive only for primary CTAs and selected controls ·
+   semantic colour only on small icons, dots and short labels.
+   ====================================================================== */
+
+/* Issue note (Home, guest, Discover, Shortlist): white row, coloured icon, neutral text */
+.issue { background: var(--chip-bg); border-radius: 12px; padding: .5rem .625rem; font-size: .75rem; font-weight: 500; color: var(--ink); }
+.issue > .i { color: var(--caution); width: 14px; height: 14px; }
+.issue.high > .i { color: var(--risk); }
+.issue .more { color: var(--ink-muted); text-decoration-color: var(--tint-200); font-weight: 600; }
+.issue .t .muted { font-weight: 400; }
+
+/* Next-step pill: light, not a dark block */
+.act, .act.shortlist, .act.walk { background: var(--chip-bg); color: var(--ink); border: 0; box-shadow: 0 0 0 1px var(--border); }
+.act.investigate { background: var(--chip-bg); color: var(--ink); border: 0; box-shadow: 0 0 0 1px var(--border); }
+.act.investigate .i { color: var(--caution); }
+.act.walk { color: var(--ink-muted); }
+
+/* AI / insight cards: soft olive surface, no decorative edges */
+.warm, :root[data-theme="dark"] .warm { box-shadow: none; }
+.warm { background: var(--surface-warm); }
+.cmp-adv { background: var(--surface-warm); }
+
+/* Lists of rows (Evidence, costs, location, map, risks, missing info) sit in grouped grey cards */
+.sec:has(> .kv), .sec:has(> .claim), .sec:has(> .near), .sec:has(> .risk) { background: var(--card); border-radius: 20px; padding: 1rem 1.125rem .5rem; }
+.sec:has(> .kv) .sec-h, .sec:has(> .claim) > .caps, .sec:has(> .near) .sec-h, .sec:has(> .risk) > .caps { margin-bottom: .25rem; }
+.claim, .kv, .risk { border-bottom-color: #E4E4DE; }
+.claim:last-child, .kv:last-child, .risk:last-child { border-bottom: 0; }
+.near { margin: 0 -.5rem; }
+.near.sel { background: var(--chip-bg); }
+
+/* Discover: search as a grey pill (like Home), rows like Shortlist */
+#dq.input { background: var(--card); border: 0; border-radius: 9999px; padding: 12px 18px; }
+.mic { border: 0; background: var(--card); }
+.row-card { cursor: pointer; }
+.home-list.sl-page > .enter + .enter { margin-top: .875rem; }
+.home-list.sl-page .sl-card { margin-top: 0; }
+
+/* Notifications: quiet rows, coloured icon only, no side bars or coloured caps */
+.ngroup .notif { padding: 1rem; }
+.notif.un.high::before { display: none; }
+.nic, .nic.conflict, .nic.missing, .nic.infra, .nic.reminder, .notif.quiet .nic { background: var(--chip-bg); border-radius: 50%; }
+.nic.conflict, .nic.missing { color: var(--caution); }
+.notif.high .nic { color: var(--risk); }
+.nic.infra { color: var(--info); }
+.nic.reminder, .notif.quiet .nic { color: var(--ink-muted); }
+.notif .kindl, .kindl.k-finding, .kindl.k-update, .kindl.k-reminder, .kindl.k-activity { color: var(--ink-muted); text-transform: none; letter-spacing: 0; font-size: .6875rem; font-weight: 500; }
+.notif.un .small { font-weight: 600; }
+.ngroup-h, .ngroup.new .ngroup-h { color: var(--ink-muted); }
+
+/* Compare: semantic text colour only, no tinted badges */
+.cmp-page .cmp .tb { background: none; padding: 0; font-weight: 600; }
+.cmp-page .cmp .tb-neutral { color: var(--ink-muted); }
+.cmp-adv > div:first-child .tb { background: none; padding: 0; color: var(--ink-muted); font-size: .6875rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+
+/* Onboarding: borderless option tiles; selection = thin ink ring */
+.opt, .rank button { border: 0; background: var(--card); }
+.opt.on, .rank button.on { background: var(--chip-bg); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.opt + .opt { margin-top: .625rem; }
+
+/* Insights stat tiles inherit; tone text stays small */
+.stat b.caution { color: var(--caution); } .stat b.pos { color: var(--pos); }
+
 </style>
 <div class="stage">
   <div class="device"><div class="phone" id="phone"></div></div>
@@ -1543,7 +1608,7 @@ DR.STATUS = {
     for (var k = 0; k < 7; k++) { var tx = 12 + k * 58 + (s * k) % 20, tr = 10 + (s * (k + 1)) % 8; out += rect(tx - 1.5, h - 14 - tr * 0.6, 3, tr, '#7A6A55', 0.5) + '<circle cx="' + tx + '" cy="' + (h - 14 - tr) + '" r="' + tr + '" fill="#2E7D5B" opacity=".28"/>'; }
     out += rect(0, h - 12, W, 12, '#E9E9E4');
     var label = small ? 'Sample' : 'Sample image · not this property';
-    out += rect(8, 8, small ? 46 : 168, 18, '#FFFFFF', 0.92) + '<text x="' + (small ? 31 : 92) + '" y="21" text-anchor="middle" font-size="' + (small ? 10 : 10.5) + '" fill="#6B6E66" font-family="system-ui,-apple-system,sans-serif">' + label + '</text>';
+    out += rect(8, h - 30, small ? 46 : 168, 18, '#FFFFFF', 0.92) + '<text x="' + (small ? 31 : 92) + '" y="' + (h - 17) + '" text-anchor="middle" font-size="' + (small ? 10 : 10.5) + '" fill="#6B6E66" font-family="system-ui,-apple-system,sans-serif">' + label + '</text>';
     return '<svg viewBox="0 0 ' + W + ' ' + h + '" preserveAspectRatio="xMinYMid slice" width="100%" height="100%" role="img" aria-label="Sample illustration of a residential building, not a photo of this property">' + out + '</svg>';
   }
 
@@ -1560,7 +1625,7 @@ DR.STATUS = {
   function issues(r) { return r.findings.filter(function (f) { return f.severity !== 'low'; }).sort(function (a, b) { return (a.severity === 'high' ? 0 : 1) - (b.severity === 'high' ? 0 : 1); }); }
   function issueRow(r) {
     var is = issues(r); if (!is.length) return '';
-    return '<div class="issue">' + ic('alert', 'sm') + '<span class="t">' + esc(issueLabel(is[0])) + (is.length > 1 ? ' <span class="muted">· +' + (is.length - 1) + ' more</span>' : '') + '</span><span class="more" data-go="#p-' + r.p.id + '-evidence">' + (is.length > 1 ? 'View investigation' : 'Details') + '</span></div>';
+    return '<div class="issue' + (is[0].severity === 'high' ? ' high' : '') + '">' + ic('alert', 'sm') + '<span class="t">' + esc(issueLabel(is[0])) + (is.length > 1 ? ' <span class="muted">· +' + (is.length - 1) + ' more</span>' : '') + '</span><span class="more" data-go="#p-' + r.p.id + '-evidence">' + (is.length > 1 ? 'View investigation' : 'Details') + '</span></div>';
   }
 
   /* ---------------- Property card (personalised / guest) ---------------- */
@@ -1828,7 +1893,7 @@ DR.STATUS = {
       (isInv() ? '<div class="filter-row"><label class="sr" for="fl">Locality</label><select id="fl" class="input sel" data-f="fl"><option value="">All localities</option>' + DR.PROPERTIES.map(function (p) { return p.locality.split(',')[0]; }).filter(function (l, i, a) { return a.indexOf(l) === i; }).map(function (l) { return '<option' + (ui.fl === l ? ' selected' : '') + '>' + esc(l) + '</option>'; }).join('') + '</select>' +
         '<label class="sr" for="fb">Builder</label><select id="fb" class="input sel" data-f="fb"><option value="">All builders</option>' + DR.PROPERTIES.map(function (p) { return p.builder; }).filter(function (l, i, a) { return a.indexOf(l) === i; }).map(function (l) { return '<option' + (ui.fb === l ? ' selected' : '') + '>' + esc(l) + '</option>'; }).join('') + '</select></div>' : '') +
       '<div style="display:flex;align-items:center;gap:.5rem;margin-top:.75rem;flex-wrap:wrap" class="small"><span class="muted">Sort</span>' + (isInv() ? [['fit', 'Best fit'], ['price', 'Price'], ['yield', 'Est. yield'], ['evidence', 'Research completeness']] : [['fit', 'Best fit'], ['price', 'Price'], ['commute', 'Commute'], ['evidence', 'Research completeness']]).filter(function (s) { return prof || s[0] !== 'fit'; }).map(function (s) { return '<button class="link ' + (sort === s[0] ? '' : 'muted') + '" style="' + (sort === s[0] ? 'text-decoration-color:var(--ink)' : '') + '" data-a="sort" data-v="' + s[0] + '">' + s[1] + '</button>'; }).join('') + '</div>' +
-      '<div class="sec home-list" style="margin-top:1.25rem">' + (rs.length ? rs.map(function (r, i) { return '<div class="enter" style="animation-delay:' + Math.min(i, 6) * 80 + 'ms">' + pcard(r, { noArt: true, compact: true }) + '</div>'; }).join('') : '<div class="empty card"><div class="ic">' + ic('search') + '</div><h3 class="h">No researched homes match</h3><p class="small muted" style="margin:.5rem 0 1rem">Try removing a filter. We only show homes we have researched.</p><button class="btn ghost sm" data-a="clearq">Clear search</button></div>') + '</div>';
+      '<div class="sec home-list sl-page" style="margin-top:1.25rem">' + (rs.length ? rs.map(function (r, i) { return '<div class="enter" style="animation-delay:' + Math.min(i, 6) * 80 + 'ms">' + rowCard(r) + '</div>'; }).join('') : '<div class="empty card"><div class="ic">' + ic('search') + '</div><h3 class="h">No researched homes match</h3><p class="small muted" style="margin:.5rem 0 1rem">Try removing a filter. We only show homes we have researched.</p><button class="btn ghost sm" data-a="clearq">Clear search</button></div>') + '</div>';
     return { title: 'Discover', html: h };
   };
 
@@ -2342,6 +2407,16 @@ DR.STATUS = {
       '<div class="lgroup" style="margin-top:1.5rem">' + (a ? li('logout', '<span style="color:var(--danger)">Log out</span>', 'Signs out and clears this device', 'data-a="askLogout"', '') : li('reset', 'Reset guest session', 'Clears what you browsed and saved', 'data-a="askDelete"', '')) + '</div>';
     return { title: 'Profile & settings', back: 'back', html: h2 };
   };
+
+  /* Compact list row (Discover): same anatomy as Shortlist cards */
+  function rowCard(r) {
+    var p = r.p, is = issues(r), top = is[0], rt = isInv() ? E.rent(p) : null;
+    return '<div class="card sl-card row-card tap" data-go="#p-' + p.id + '" tabindex="0"><div class="sl-top"><div class="sl-ph">' + photo(p, 84, true) + '</div><div class="sl-main">' +
+      '<div class="sl-row"><b class="sl-name">' + esc(NM(p)) + '</b><span class="price">' + lakh(p.price) + '</span></div>' +
+      '<div class="sl-sub"><span class="xs muted">' + esc(p.locality.split(',')[0]) + ' · ' + p.bhk + ' BHK · ' + esc(p.stage) + '</span></div>' +
+      '<div class="sl-sig">' + (r.cr ? (r.fails.length ? '<span class="xs muted">' + esc(r.fails[0].text) + '</span>' : fit(r.band)) : '') + evi(r.ev) + (rt ? '<span class="xs muted">~' + rt.yield + '% yield</span>' : '') + '</div></div></div>' +
+      (top ? '<div class="sl-note"><span class="sl-note-ic ' + (top.severity === 'high' ? 't-risk' : 't-caution') + '">' + ic('alert', 'sm') + '</span><span class="sl-note-t">' + esc(issueLabel(top)) + (is.length > 1 ? '<span class="muted"> · +' + (is.length - 1) + ' more</span>' : '') + '</span></div>' : '') + '</div>';
+  }
 
   function gate(title, sub) {
     return { title: 'Shortlist', html: '<div class="empty" style="padding-top:4rem"><div class="ic">' + ic('user') + '</div><h3 class="h">' + title + '</h3><p class="small muted" style="margin:.5rem 0 1rem">' + (sub || 'We need your budget, BHK and priorities to compare homes against your needs.') + ' No account needed.</p><button class="btn primary sm" data-go="#ob-1">Personalise (under a minute)</button></div>' };

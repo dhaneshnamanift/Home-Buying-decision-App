@@ -41,5 +41,7 @@ Defaults for Q1–Q7 and all proposed decisions were accepted by the user on 202
 
 | DL27 | Visual direction set from the user's two real-estate app references (supersedes DL25 and DL26): **pure white page**, soft grey #F5F5F2 cards, dark olive #2F3428 pill CTAs with white text, Plus Jakarta Sans, 20–24px rounded cards, a floating pill bottom nav, white circular icon buttons, and spec pills and tiles. **Sample property photos** from Unsplash (Unsplash License) are labelled "Sample photo", with the SVG illustration as an automatic fallback (the claude.ai artifact blocks external images). A toast bug was fixed (toasts were wiped by the redraw) | ✅ (user, 2026-11-28) | styles.css, app.js |
 
+| DL28 | **Cohesion rules** applied app-wide: white page; soft grey borderless cards; white inner rows and pills; dark olive only for primary CTAs and selected controls; semantic colour (green, amber, red, slate) only on small icons, dots and short labels; one shared issue note (white row, coloured icon, neutral text); light next-step pill; row lists inside grouped grey cards; Discover uses thumbnail rows like the Shortlist; Notifications have no side bars or coloured caps; Compare uses coloured text rather than tinted badges; onboarding tiles are borderless with an ink ring when selected; AI cards have no decorative edges | ✅ (user, 2026-11-28) | styles.css "Cohesion pass" |
+
 ## Open questions
 None blocking. Waiting on approval of DL19–DL20 and the go-ahead to start building.

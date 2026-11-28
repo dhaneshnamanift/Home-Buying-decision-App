@@ -97,7 +97,7 @@
     for (var k = 0; k < 7; k++) { var tx = 12 + k * 58 + (s * k) % 20, tr = 10 + (s * (k + 1)) % 8; out += rect(tx - 1.5, h - 14 - tr * 0.6, 3, tr, '#7A6A55', 0.5) + '<circle cx="' + tx + '" cy="' + (h - 14 - tr) + '" r="' + tr + '" fill="#2E7D5B" opacity=".28"/>'; }
     out += rect(0, h - 12, W, 12, '#E9E9E4');
     var label = small ? 'Sample' : 'Sample image · not this property';
-    out += rect(8, 8, small ? 46 : 168, 18, '#FFFFFF', 0.92) + '<text x="' + (small ? 31 : 92) + '" y="21" text-anchor="middle" font-size="' + (small ? 10 : 10.5) + '" fill="#6B6E66" font-family="system-ui,-apple-system,sans-serif">' + label + '</text>';
+    out += rect(8, h - 30, small ? 46 : 168, 18, '#FFFFFF', 0.92) + '<text x="' + (small ? 31 : 92) + '" y="' + (h - 17) + '" text-anchor="middle" font-size="' + (small ? 10 : 10.5) + '" fill="#6B6E66" font-family="system-ui,-apple-system,sans-serif">' + label + '</text>';
     return '<svg viewBox="0 0 ' + W + ' ' + h + '" preserveAspectRatio="xMinYMid slice" width="100%" height="100%" role="img" aria-label="Sample illustration of a residential building, not a photo of this property">' + out + '</svg>';
   }
 
@@ -114,7 +114,7 @@
   function issues(r) { return r.findings.filter(function (f) { return f.severity !== 'low'; }).sort(function (a, b) { return (a.severity === 'high' ? 0 : 1) - (b.severity === 'high' ? 0 : 1); }); }
   function issueRow(r) {
     var is = issues(r); if (!is.length) return '';
-    return '<div class="issue">' + ic('alert', 'sm') + '<span class="t">' + esc(issueLabel(is[0])) + (is.length > 1 ? ' <span class="muted">· +' + (is.length - 1) + ' more</span>' : '') + '</span><span class="more" data-go="#p-' + r.p.id + '-evidence">' + (is.length > 1 ? 'View investigation' : 'Details') + '</span></div>';
+    return '<div class="issue' + (is[0].severity === 'high' ? ' high' : '') + '">' + ic('alert', 'sm') + '<span class="t">' + esc(issueLabel(is[0])) + (is.length > 1 ? ' <span class="muted">· +' + (is.length - 1) + ' more</span>' : '') + '</span><span class="more" data-go="#p-' + r.p.id + '-evidence">' + (is.length > 1 ? 'View investigation' : 'Details') + '</span></div>';
   }
 
   /* ---------------- Property card (personalised / guest) ---------------- */
@@ -382,7 +382,7 @@
       (isInv() ? '<div class="filter-row"><label class="sr" for="fl">Locality</label><select id="fl" class="input sel" data-f="fl"><option value="">All localities</option>' + DR.PROPERTIES.map(function (p) { return p.locality.split(',')[0]; }).filter(function (l, i, a) { return a.indexOf(l) === i; }).map(function (l) { return '<option' + (ui.fl === l ? ' selected' : '') + '>' + esc(l) + '</option>'; }).join('') + '</select>' +
         '<label class="sr" for="fb">Builder</label><select id="fb" class="input sel" data-f="fb"><option value="">All builders</option>' + DR.PROPERTIES.map(function (p) { return p.builder; }).filter(function (l, i, a) { return a.indexOf(l) === i; }).map(function (l) { return '<option' + (ui.fb === l ? ' selected' : '') + '>' + esc(l) + '</option>'; }).join('') + '</select></div>' : '') +
       '<div style="display:flex;align-items:center;gap:.5rem;margin-top:.75rem;flex-wrap:wrap" class="small"><span class="muted">Sort</span>' + (isInv() ? [['fit', 'Best fit'], ['price', 'Price'], ['yield', 'Est. yield'], ['evidence', 'Research completeness']] : [['fit', 'Best fit'], ['price', 'Price'], ['commute', 'Commute'], ['evidence', 'Research completeness']]).filter(function (s) { return prof || s[0] !== 'fit'; }).map(function (s) { return '<button class="link ' + (sort === s[0] ? '' : 'muted') + '" style="' + (sort === s[0] ? 'text-decoration-color:var(--ink)' : '') + '" data-a="sort" data-v="' + s[0] + '">' + s[1] + '</button>'; }).join('') + '</div>' +
-      '<div class="sec home-list" style="margin-top:1.25rem">' + (rs.length ? rs.map(function (r, i) { return '<div class="enter" style="animation-delay:' + Math.min(i, 6) * 80 + 'ms">' + pcard(r, { noArt: true, compact: true }) + '</div>'; }).join('') : '<div class="empty card"><div class="ic">' + ic('search') + '</div><h3 class="h">No researched homes match</h3><p class="small muted" style="margin:.5rem 0 1rem">Try removing a filter. We only show homes we have researched.</p><button class="btn ghost sm" data-a="clearq">Clear search</button></div>') + '</div>';
+      '<div class="sec home-list sl-page" style="margin-top:1.25rem">' + (rs.length ? rs.map(function (r, i) { return '<div class="enter" style="animation-delay:' + Math.min(i, 6) * 80 + 'ms">' + rowCard(r) + '</div>'; }).join('') : '<div class="empty card"><div class="ic">' + ic('search') + '</div><h3 class="h">No researched homes match</h3><p class="small muted" style="margin:.5rem 0 1rem">Try removing a filter. We only show homes we have researched.</p><button class="btn ghost sm" data-a="clearq">Clear search</button></div>') + '</div>';
     return { title: 'Discover', html: h };
   };
 
@@ -896,6 +896,16 @@
       '<div class="lgroup" style="margin-top:1.5rem">' + (a ? li('logout', '<span style="color:var(--danger)">Log out</span>', 'Signs out and clears this device', 'data-a="askLogout"', '') : li('reset', 'Reset guest session', 'Clears what you browsed and saved', 'data-a="askDelete"', '')) + '</div>';
     return { title: 'Profile & settings', back: 'back', html: h2 };
   };
+
+  /* Compact list row (Discover): same anatomy as Shortlist cards */
+  function rowCard(r) {
+    var p = r.p, is = issues(r), top = is[0], rt = isInv() ? E.rent(p) : null;
+    return '<div class="card sl-card row-card tap" data-go="#p-' + p.id + '" tabindex="0"><div class="sl-top"><div class="sl-ph">' + photo(p, 84, true) + '</div><div class="sl-main">' +
+      '<div class="sl-row"><b class="sl-name">' + esc(NM(p)) + '</b><span class="price">' + lakh(p.price) + '</span></div>' +
+      '<div class="sl-sub"><span class="xs muted">' + esc(p.locality.split(',')[0]) + ' · ' + p.bhk + ' BHK · ' + esc(p.stage) + '</span></div>' +
+      '<div class="sl-sig">' + (r.cr ? (r.fails.length ? '<span class="xs muted">' + esc(r.fails[0].text) + '</span>' : fit(r.band)) : '') + evi(r.ev) + (rt ? '<span class="xs muted">~' + rt.yield + '% yield</span>' : '') + '</div></div></div>' +
+      (top ? '<div class="sl-note"><span class="sl-note-ic ' + (top.severity === 'high' ? 't-risk' : 't-caution') + '">' + ic('alert', 'sm') + '</span><span class="sl-note-t">' + esc(issueLabel(top)) + (is.length > 1 ? '<span class="muted"> · +' + (is.length - 1) + ' more</span>' : '') + '</span></div>' : '') + '</div>';
+  }
 
   function gate(title, sub) {
     return { title: 'Shortlist', html: '<div class="empty" style="padding-top:4rem"><div class="ic">' + ic('user') + '</div><h3 class="h">' + title + '</h3><p class="small muted" style="margin:.5rem 0 1rem">' + (sub || 'We need your budget, BHK and priorities to compare homes against your needs.') + ' No account needed.</p><button class="btn primary sm" data-go="#ob-1">Personalise (under a minute)</button></div>' };
