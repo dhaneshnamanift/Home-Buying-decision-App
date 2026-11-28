@@ -467,7 +467,7 @@
     return 'Values differ';
   }
   function invCard(i) {
-    var p = E.prop(i.pid), c = i.field ? E.claim(p, i.field) : null, h = '<div class="card inv" id="ins-' + i.id + '"><div class="xs muted">' + esc(NM(p)) + ' · ' + esc(p.locality.split(',')[0]) + '</div><h3 class="h" style="margin-top:.125rem">' + esc(issueLabel({ type: i.cat, claim: c, title: i.title })) + '</h3>';
+    var p = E.prop(i.pid), c = i.field ? E.claim(p, i.field) : null, h = '<div class="card inv" id="ins-' + i.id + '"><span class="sev ' + (i.sev === 'high' ? 'sev-risk' : 'sev-caution') + '">' + (i.sev === 'high' ? 'High risk' : 'Needs checking') + '</span><div class="xs muted">' + esc(NM(p)) + ' · ' + esc(p.locality.split(',')[0]) + '</div><h3 class="h" style="margin-top:.125rem">' + esc(issueLabel({ type: i.cat, claim: c, title: i.title })) + '</h3>';
     if (i.cat === 'conflict' && c && c.sources.length > 1) {
       h += '<div class="vs">' + c.sources.slice(0, 2).map(function (s) { return '<div><div class="xs muted">' + DR.SOURCE_TYPES[s.type].name + '</div><b>' + esc(s.value) + '</b><div class="xs muted">Tier ' + DR.SOURCE_TYPES[s.type].tier + ' · ' + s.accessed + '</div></div>'; }).join('') + '</div>' +
         '<div class="kv small" style="border:0;padding:.625rem 0 0"><span class="muted">Difference</span><span class="kf mono">' + esc(diffText(c)) + '</span></div>';
@@ -506,7 +506,7 @@
     var crit = 0, ver = 0, srcs = 0;
     pool.forEach(function (r) { r.p.claims.forEach(function (c) { srcs += c.sources.length; if (c.critical) { crit++; if (c.status === 'verified') ver++; } }); });
     var open = find.filter(function (i) { return i.cat !== 'infra' && i.sev !== 'low'; }).length;
-    h += '<div class="stats sec" style="margin-top:1.25rem">' + statBox(Math.round(ver / crit * 100) + '%', 'critical claims verified', 'kf') + statBox(srcs, 'source records checked') + statBox(open, 'open questions', open ? 'warn' : '') + '</div>' + (isInv() ? '%%FUTURE%%' : '');
+    h += '<div class="stats sec" style="margin-top:1.25rem">' + statBox(Math.round(ver / crit * 100) + '%', 'critical claims verified', ver / crit >= 0.7 ? 'pos' : 'caution') + statBox(srcs, 'source records checked') + statBox(open, 'open questions', open ? 'caution' : 'pos') + '</div>' + (isInv() ? '%%FUTURE%%' : '');
 
     /* 1. Property research */
     var rows = pool.slice().sort(function (a, b) { return b.ev.v - a.ev.v; });
@@ -518,7 +518,7 @@
     var conflicts = find.filter(function (i) { return i.cat === 'conflict'; });
     var mkt = conflicts.filter(function (i) { var c = E.claim(E.prop(i.pid), i.field); return c && c.sources.some(function (s) { return DR.SOURCE_TYPES[s.type].tier === 3; }) && c.sources.some(function (s) { return DR.SOURCE_TYPES[s.type].tier <= 2; }); }).length;
     h += '<section class="ins sec">' + secHead('layers', 'Property research', 'Property Investigator · how complete the evidence is') +
-      (conflicts.length ? '<p class="finding"><span class="kf">Pattern:</span> in ' + mkt + ' of ' + conflicts.length + ' conflicts, a brochure or portal listing disagreed with the registry record or the builder\'s price sheet. Treat marketing material as a starting point, not as evidence.</p>' : '') +
+      (conflicts.length ? '<p class="finding caution"><span class="kf">Pattern:</span> in ' + mkt + ' of ' + conflicts.length + ' conflicts, a brochure or portal listing disagreed with the registry record or the builder\'s price sheet. Treat marketing material as a starting point, not as evidence.</p>' : '') +
       '<div class="card" style="margin-top:.75rem"><div class="caps" style="margin-bottom:.625rem">Verification completeness</div>' + bars +
       '<div class="legend-row">' + ['verified', 'sourced', 'conflicting', 'unknown', 'not_assessed'].map(function (k) { return '<span><i style="background:' + SC[k] + ';border-radius:2px"></i>' + DR.STATUS[k].label + '</span>'; }).join('') + '</div></div>' +
       '<div class="caps" style="margin:1.25rem 0 .5rem">Findings that need an answer</div>' +
@@ -529,7 +529,7 @@
           if (i.cat !== 'missing' || grp.length < 2) { out += invCard(i); return; }
           if (done[i.pid]) return; done[i.pid] = true;
           var p = E.prop(i.pid);
-          out += '<div class="card inv" id="ins-grp-' + p.id + '"><div class="xs muted">' + esc(NM(p)) + ' · ' + esc(p.locality.split(',')[0]) + '</div><h3 class="h" style="margin-top:.125rem">' + grp.length + ' key details are missing</h3>' +
+          out += '<div class="card inv" id="ins-grp-' + p.id + '"><span class="sev sev-risk">High risk</span><div class="xs muted">' + esc(NM(p)) + ' · ' + esc(p.locality.split(',')[0]) + '</div><h3 class="h" style="margin-top:.125rem">' + grp.length + ' key details are missing</h3>' +
             '<div style="margin-top:.5rem">' + grp.map(function (g) { var c = E.claim(p, g.field); return '<div class="kv small"><span>' + esc(c.label) + '</span>' + badge(c.status) + '</div>'; }).join('') + '</div>' +
             '<p class="small" style="margin-top:.75rem"><span class="kf">Why it matters.</span> With only a single agent listing as evidence, none of the basics can be checked. ' + esc(grp[0].why) + '</p>' +
             '<div class="xs caps" style="margin-top:.875rem">Ask the builder</div><ol class="qlist" style="margin-top:.375rem">' + p.summary.questions.slice(0, 3).map(function (q) { return '<li class="small">' + esc(q) + '</li>'; }).join('') + '</ol>' +
@@ -562,7 +562,7 @@
         mtx += '</svg>';
         var leaders = crits.map(function (k) { var b = S.slice().sort(function (a, c) { return (c.cr[k].s || 0) - (a.cr[k].s || 0); })[0]; return '<b>' + esc(NM(b.p)) + '</b> leads on ' + DR.CRITERIA[k].toLowerCase(); });
         h += '<section class="ins sec" id="ins-cmp">' + secHead('scale', 'Comparative', Object.keys(st.shortlist).length >= 2 ? 'Your shortlist' : 'Your top recommendations (save homes to compare your own)') +
-          '<p class="finding">' + leaders.slice(0, 3).join('; ') + '. No single home wins every priority.</p>' +
+          '<p class="finding info">' + leaders.slice(0, 3).join('; ') + '. No single home wins every priority.</p>' +
           '<div class="card" style="margin-top:.75rem"><div class="caps">Quoted price vs estimated all-in cost (₹ L)</div>' + svg + '<p class="xs muted">Dark bar: quoted price. Light bar: all-in estimate with taxes and assumed registration costs.</p></div>' +
           '<div class="card" style="margin-top:.75rem"><div class="caps">Trade-offs on your priorities</div>' + mtx + '<p class="xs muted">Larger dot means a better score. A dashed ring means unknown, which is not scored.</p></div>' +
           '<div style="margin-top:.75rem"><button class="link small" data-go="#compare">Open full comparison</button></div></section>';
@@ -576,7 +576,7 @@
         ych += '</svg>';
         var topY = Y.filter(function (r) { return E.rent(r.p); })[0], ready = res.pass.filter(function (r) { return r.p.stage === 'Ready to move'; }).length;
         h += '<section class="ins sec" id="ins-loc">' + secHead('activity', 'Rental & demand', 'From simulated comparable listings · estimates, not returns') +
-          (topY ? '<p class="finding"><b class="kf">' + esc(NM(topY.p)) + '</b> shows the highest estimated gross yield (~' + E.rent(topY.p).yield + '%), but ' + (topY.p.stage === 'Under construction' ? 'it earns nothing until possession in ' + esc(topY.p.possession) + '.' : 'check maintenance and vacancy before relying on it.') + '</p>' : '') +
+          (topY ? '<p class="finding caution"><b class="kf">' + esc(NM(topY.p)) + '</b> shows the highest estimated gross yield (~' + E.rent(topY.p).yield + '%), but ' + (topY.p.stage === 'Under construction' ? 'it earns nothing until possession in ' + esc(topY.p.possession) + '.' : 'check maintenance and vacancy before relying on it.') + '</p>' : '') +
           '<div class="card" style="margin-top:.75rem"><div class="caps">Estimated gross yield (range and midpoint)</div>' + ych + '<p class="xs muted">Asking rent × 12 ÷ quoted price. Before maintenance, vacancy and tax. Not guaranteed.</p></div>' +
           '<div class="stats" style="margin-top:.75rem">' + statBox(ready + ' of ' + res.pass.length, 'matches rentable now') + statBox((res.pass.length - ready) + ' of ' + res.pass.length, 'under construction, no rent yet') + '</div></section>';
       } else {
@@ -590,7 +590,7 @@
       var nearSchool = L.filter(function (r) { return r.p.schools.some(function (s) { return s.km <= 1; }); }).length;
       var near = prof.places.map(function (pl) { return pl.label.split(' · ')[0]; });
       h += '<section class="ins sec" id="ins-loc">' + secHead('pin', 'Location intelligence', 'Commute and neighbourhood, from estimated and sourced data') +
-        '<p class="finding"><b class="kf">' + esc(NM(balanced.p)) + '</b> gives the most balanced commute: neither of you travels more than ' + Math.max(balanced.p.commute.office1, balanced.p.commute.office2) + ' min at peak.</p>' +
+        '<p class="finding pos"><b class="kf">' + esc(NM(balanced.p)) + '</b> gives the most balanced commute: neither of you travels more than ' + Math.max(balanced.p.commute.office1, balanced.p.commute.office2) + ' min at peak.</p>' +
         '<div class="card" style="margin-top:.75rem"><div class="caps">Peak commute (minutes)</div>' + dots + '<div class="legend-row"><span><i style="background:#2F3428"></i>' + esc(near[0]) + '</span><span><i style="background:#FFFFFF;border:2px solid #2F3428;box-sizing:border-box"></i>' + esc(near[1]) + '</span><span><i style="background:#2E7D5B;opacity:.4;border-radius:2px"></i>Within your ' + cm + '-min limit</span></div></div>' +
         '<div class="stats" style="margin-top:.75rem">' + statBox(nearSchool + ' of ' + L.length, 'homes with a school within 1 km') + statBox(L.filter(function (r) { return r.p.transit.km <= 0.5; }).length + ' of ' + L.length, 'homes with transit within 500 m') + '</div>' +
         '<p class="xs muted" style="margin-top:.5rem">Commute times are estimates. School and transit distances are straight-line and sourced from simulated map data. Open any home\'s Map view for detail.</p></section>';
@@ -603,7 +603,7 @@
     var advN = devs.filter(function (d) { return DR.STAGES.indexOf(devStage(d)) >= 3; }).length;
     var nearAdv = pool.filter(function (r) { return devs.some(function (d) { return d.near[r.p.id] != null && d.near[r.p.id] <= 3 && DR.STAGES.indexOf(devStage(d)) >= 2; }); }).length;
     var fut = '<section class="ins sec">' + secHead('train', 'Future development', 'Future Development Analyst · stages, not promises') +
-      (isInv() ? '<p class="finding"><span class="kf">Pattern:</span> ' + nearAdv + ' of your ' + pool.length + ' matches are within 3 km of a project that is approved or further along, but only ' + advN + ' of ' + devs.length + ' tracked projects are funded or under construction. Weigh plans by stage, not by headline.</p>' +
+      (isInv() ? '<p class="finding info"><span class="kf">Pattern:</span> ' + nearAdv + ' of your ' + pool.length + ' matches are within 3 km of a project that is approved or further along, but only ' + advN + ' of ' + devs.length + ' tracked projects are funded or under construction. Weigh plans by stage, not by headline.</p>' +
         '<div class="card" style="margin-top:.75rem"><div class="caps">Stage of each tracked project</div>' + devStageChart(devs) + '<p class="xs muted">Bars show how far each project has progressed through the six stages (simulated notices).</p></div>' : '') +
       devs.map(function (d) {
       var cur = devStage(d), idx = DR.STAGES.indexOf(cur), hist = devHistory(d), changed = st.skip && d.next;
@@ -638,7 +638,7 @@
     h += '<section class="ins sec">' + secHead('activity', 'Market & investment', 'Descriptive only, from the ' + pts.length + ' researched homes with a known carpet area') +
       '<div class="card" style="margin-top:.75rem"><div class="caps">₹ per sq ft of carpet area</div>' + strip + '<p class="xs muted">' + (prof ? 'Filled dots are your recommended homes. ' : '') + 'This is the spread in our simulated dataset, not market data.</p></div>' +
       '<p class="small muted" style="margin-top:.75rem">' + ((prof && prof.intent === 'invest') ? 'Use price per sq ft with rent and delivery risk, not on its own. Liquidity and resale data aren\'t covered in this prototype. ' : 'You are buying a home to live in. Switch to an investment profile in onboarding to see rent and yield. ') + 'We will never show price-appreciation forecasts as fact.</p></section>';
-    return { title: 'Insights', html: h };
+    return { title: 'Insights', html: '<div class="ins-page">' + h + '</div>' };
   };
 
   R.property = function (id, tab) {

@@ -515,3 +515,59 @@ h1.h, h2.h { letter-spacing: -.025em; }
 :root[data-theme="dark"] .ph .ph-tag { background: rgba(17,18,16,.8); color: #D8DAD2; }
 .price { font-family: var(--font); font-weight: 700; font-size: 1.0625rem; letter-spacing: -.01em; }
 .funnel b { font-family: var(--font); font-weight: 700; }
+
+/* ---------- Insights refinement (2026-11-28): breathable, minimal, semantic tones from the existing palette ---------- */
+.ins-page > p.small:first-child { padding-top: .5rem; line-height: 1.55; }
+.ins-page .stats.sec { margin-top: 1.5rem; }
+.ins-page .stats { gap: .625rem; }
+.ins-page .stat { padding: 1rem .875rem; gap: .25rem; border-radius: 18px; }
+.ins-page .stat b { font-family: var(--font); font-size: 1.5rem; font-weight: 700; letter-spacing: -.02em; }
+.ins-page .stat span { font-size: .75rem; }
+.stat b.pos { color: var(--s-verified); }
+.stat b.caution { color: var(--s-conflicting); }
+.stat b.t-risk { color: var(--danger); }
+/* sections: more air, clearer headings */
+.ins-page section.ins { margin-top: 3.25rem; }
+.ins-page .ins-h { gap: .875rem; align-items: center; }
+.ins-page .ins-h .mark { width: 40px; height: 40px; border-radius: 14px; background: var(--card); border: 0; color: var(--ink); }
+.ins-page .ins-h h3 { font-size: 1.1875rem; font-weight: 700; letter-spacing: -.015em; }
+.ins-page .ins-h .xs { margin-top: .125rem; }
+/* key findings: one coloured rule + coloured lead word; text stays ink */
+.ins-page .finding { margin-top: 1.125rem; padding: .125rem 0 .125rem 1rem; border-left: 3px solid var(--tint-200); background: none; font-size: .9375rem; line-height: 1.6; color: var(--ink); }
+.ins-page .finding .kf { color: var(--ink); font-weight: 700; }
+.ins-page .finding.pos { border-left-color: var(--s-verified); } .ins-page .finding.pos .kf { color: var(--s-verified); }
+.ins-page .finding.caution { border-left-color: var(--s-conflicting); } .ins-page .finding.caution .kf { color: var(--s-conflicting); }
+.ins-page .finding.t-risk { border-left-color: var(--danger); } .ins-page .finding.t-risk .kf { color: var(--danger); }
+.ins-page .finding.info { border-left-color: var(--s-sourced); }
+/* cards: no borders or edges, generous padding, quieter secondary text */
+.ins-page .card { padding: 1.25rem; border-radius: 20px; border: 0; box-shadow: none; }
+.ins-page .card.warm { box-shadow: none; }
+.ins-page section.ins > .card, .ins-page section.ins > .stats { margin-top: 1rem; }
+.ins-page .card + .card, .ins-page .inv + .inv { margin-top: 1rem; }
+.ins-page .card .caps { font-size: .6875rem; letter-spacing: .08em; margin-bottom: .625rem; }
+.ins-page .card p.xs.muted, .ins-page section.ins > p.xs.muted { margin-top: .75rem; line-height: 1.5; }
+.ins-page .legend-row { margin-top: 1rem; gap: .5rem .875rem; }
+.ins-page .stack-row { padding: .4375rem 0; }
+/* investigation cards */
+.sev { display: inline-flex; align-items: center; gap: .375rem; font-size: .6875rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: .5rem; }
+.sev::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.sev.sev-risk { color: var(--danger); } .sev.sev-caution { color: var(--s-conflicting); } .sev.sev-pos { color: var(--s-verified); }
+.ins-page .inv h3.h { font-size: 1.0625rem; margin-top: .25rem !important; }
+.ins-page .inv .vs { margin-top: 1rem; gap: .625rem; }
+.ins-page .inv .vs b { font-size: 1rem; }
+.ins-page .inv .kv { border-bottom: 0; }
+.ins-page .inv .kv .kf { color: var(--s-conflicting); }
+.ins-page .inv p.small { margin-top: 1rem !important; line-height: 1.55; }
+.ins-page .inv .kf { color: var(--ink); }
+.ins-page .inv .xs.caps { margin-top: 1.25rem !important; }
+.ins-page .inv .qlist { gap: .125rem; margin-top: .5rem !important; }
+.ins-page .inv .qlist li { background: none; border: 0; padding: .375rem 0; font-size: .875rem; color: var(--ink-muted); }
+.ins-page .inv > div:last-child { margin-top: 1.125rem !important; }
+/* future development + plan */
+.ins-page .card .stages { margin-top: 1rem; }
+.ins-page .tl { margin-top: .75rem; }
+.ins-page .card > p.small { margin-top: .75rem !important; line-height: 1.55; }
+.ins-page .card .chips { margin-top: .875rem !important; }
+.ins-page .steps-list { gap: .75rem; margin-top: 1rem; }
+.ins-page .steps-list li { background: var(--card); border: 0; border-radius: 18px; padding: 1rem 1.125rem; line-height: 1.5; }
+.ins-page .steps-list li::before { background: var(--cta); color: #FFFFFF; }
