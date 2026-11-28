@@ -2,6 +2,10 @@
 
 **Live demo:** https://home-buying-decision-app-app.vercel.app
 
+<img src="assets/qr-code.png" alt="QR code linking to the live demo" width="160">
+
+Scan to open the demo on a phone. A printable version with the title is at [assets/qr-card.png](assets/qr-card.png). Regenerate either with `tools/make-qr.ps1`.
+
 Backup link: https://claude.ai/artifact/4P8qmtSgkKWtzhCoURykAn (voice input works only on the Vercel link)
 
 Property photos are representative samples from [Unsplash](https://unsplash.com) (Unsplash License), labelled "Sample photo" in the app. They are not photos of these fictional projects.
