@@ -790,3 +790,11 @@ h1.h, h2.h { letter-spacing: -.025em; }
 
 /* Insights stat tiles inherit; tone text stays small */
 .stat b.caution { color: var(--caution); } .stat b.pos { color: var(--pos); }
+
+/* Spacing fixes (2026-11-28) */
+.sticky-cta.sl-cta { bottom: 97px; padding: 0 1.25rem; }
+.sl-page > div:last-child[style*="height:4rem"] { height: 6.5rem !important; }
+.sort-row { display: flex; align-items: center; gap: 1.25rem; margin-top: 1rem; padding: .125rem 0; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+.sort-row::-webkit-scrollbar { display: none; }
+.sort-row > .muted { margin-right: -.25rem; }
+.sort-row .link { white-space: nowrap; padding: .25rem 0; }

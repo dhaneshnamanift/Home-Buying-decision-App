@@ -795,6 +795,14 @@ h1.h, h2.h { letter-spacing: -.025em; }
 /* Insights stat tiles inherit; tone text stays small */
 .stat b.caution { color: var(--caution); } .stat b.pos { color: var(--pos); }
 
+/* Spacing fixes (2026-11-28) */
+.sticky-cta.sl-cta { bottom: 97px; padding: 0 1.25rem; }
+.sl-page > div:last-child[style*="height:4rem"] { height: 6.5rem !important; }
+.sort-row { display: flex; align-items: center; gap: 1.25rem; margin-top: 1rem; padding: .125rem 0; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+.sort-row::-webkit-scrollbar { display: none; }
+.sort-row > .muted { margin-right: -.25rem; }
+.sort-row .link { white-space: nowrap; padding: .25rem 0; }
+
 </style>
 <div class="stage">
   <div class="device"><div class="phone" id="phone"></div></div>
@@ -1892,7 +1900,7 @@ DR.STATUS = {
       '<div class="hscroll" style="margin-top:.75rem">' + (isInv() ? [['ready', 'Ready to move'], ['uc', 'Under construction'], ['by27', 'Possession by 2027'], ['nearDev', 'Near a development'], ['apt', 'Apartment'], ['villa', 'Villa'], ['u75', 'Under ₹75 L']] : [['ready', 'Ready to move'], ['u75', 'Under ₹75 L'], ['b3', '3 BHK'], ['transit', 'Transit ≤ 1 km']]).map(function (f) { return '<button class="chip ' + (ui.qf[f[0]] ? 'on' : '') + '" data-a="qf" data-v="' + f[0] + '">' + f[1] + '</button>'; }).join('') + '</div>' +
       (isInv() ? '<div class="filter-row"><label class="sr" for="fl">Locality</label><select id="fl" class="input sel" data-f="fl"><option value="">All localities</option>' + DR.PROPERTIES.map(function (p) { return p.locality.split(',')[0]; }).filter(function (l, i, a) { return a.indexOf(l) === i; }).map(function (l) { return '<option' + (ui.fl === l ? ' selected' : '') + '>' + esc(l) + '</option>'; }).join('') + '</select>' +
         '<label class="sr" for="fb">Builder</label><select id="fb" class="input sel" data-f="fb"><option value="">All builders</option>' + DR.PROPERTIES.map(function (p) { return p.builder; }).filter(function (l, i, a) { return a.indexOf(l) === i; }).map(function (l) { return '<option' + (ui.fb === l ? ' selected' : '') + '>' + esc(l) + '</option>'; }).join('') + '</select></div>' : '') +
-      '<div style="display:flex;align-items:center;gap:.5rem;margin-top:.75rem;flex-wrap:wrap" class="small"><span class="muted">Sort</span>' + (isInv() ? [['fit', 'Best fit'], ['price', 'Price'], ['yield', 'Est. yield'], ['evidence', 'Research completeness']] : [['fit', 'Best fit'], ['price', 'Price'], ['commute', 'Commute'], ['evidence', 'Research completeness']]).filter(function (s) { return prof || s[0] !== 'fit'; }).map(function (s) { return '<button class="link ' + (sort === s[0] ? '' : 'muted') + '" style="' + (sort === s[0] ? 'text-decoration-color:var(--ink)' : '') + '" data-a="sort" data-v="' + s[0] + '">' + s[1] + '</button>'; }).join('') + '</div>' +
+      '<div class="sort-row small"><span class="muted">Sort by</span>' + (isInv() ? [['fit', 'Best fit'], ['price', 'Price'], ['yield', 'Est. yield'], ['evidence', 'Research completeness']] : [['fit', 'Best fit'], ['price', 'Price'], ['commute', 'Commute'], ['evidence', 'Research completeness']]).filter(function (s) { return prof || s[0] !== 'fit'; }).map(function (s) { return '<button class="link ' + (sort === s[0] ? '' : 'muted') + '" style="' + (sort === s[0] ? 'text-decoration-color:var(--ink)' : '') + '" data-a="sort" data-v="' + s[0] + '">' + s[1] + '</button>'; }).join('') + '</div>' +
       '<div class="sec home-list sl-page" style="margin-top:1.25rem">' + (rs.length ? rs.map(function (r, i) { return '<div class="enter" style="animation-delay:' + Math.min(i, 6) * 80 + 'ms">' + rowCard(r) + '</div>'; }).join('') : '<div class="empty card"><div class="ic">' + ic('search') + '</div><h3 class="h">No researched homes match</h3><p class="small muted" style="margin:.5rem 0 1rem">Try removing a filter. We only show homes we have researched.</p><button class="btn ghost sm" data-a="clearq">Clear search</button></div>') + '</div>';
     return { title: 'Discover', html: h };
   };
@@ -1931,7 +1939,7 @@ DR.STATUS = {
             '<div class="sl-chips" role="group" aria-label="Status">' + Object.keys(SL).map(function (k) { var sel = st.shortlist[id] === k; return '<button class="sl-chip' + (sel ? ' on' : '') + '" data-a="slst" data-id="' + id + '" data-v="' + k + '" aria-pressed="' + sel + '">' + SL[k] + '</button>'; }).join('') + '</div>' +
           '</div></div>';
       }).join('') + '<div style="height:4rem"></div></div>';
-    var cta = '<div class="sticky-cta" style="bottom:62px;border-top:0;background:transparent;box-shadow:none"><button class="btn primary block" data-go="#compare"' + (st.cmp.length < 2 ? ' disabled style="opacity:.4"' : '') + '>' + ic('scale') + ' Compare ' + st.cmp.length + ' homes</button></div>';
+    var cta = '<div class="sticky-cta sl-cta" style="border-top:0;background:transparent;box-shadow:none"><button class="btn primary block" data-go="#compare"' + (st.cmp.length < 2 ? ' disabled style="opacity:.4"' : '') + '>' + ic('scale') + ' Compare ' + st.cmp.length + ' homes</button></div>';
     return { title: 'Shortlist', html: h, after: cta };
   };
 
