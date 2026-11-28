@@ -798,3 +798,10 @@ h1.h, h2.h { letter-spacing: -.025em; }
 .sort-row::-webkit-scrollbar { display: none; }
 .sort-row > .muted { margin-right: -.25rem; }
 .sort-row .link { white-space: nowrap; padding: .25rem 0; }
+
+/* Nav count badge (2026-11-28): clean pill off the icon corner; inverted on the active tab */
+.nav a { position: relative; }
+.nav .badge { top: 4px; left: calc(50% + 7px); min-width: 17px; height: 17px; padding: 0 5px; border: 0; border-radius: 9999px; background: var(--cta); color: #FFFFFF; font-size: .625rem; font-weight: 700; line-height: 17px; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px var(--chip-bg); }
+.nav a.on .badge { background: #FFFFFF; color: var(--cta); box-shadow: none; }
+:root[data-theme="dark"] .nav a.on .badge { background: var(--ink); color: var(--page); }
+.nav .badge { top: 3px; left: calc(50% + 9px); }
