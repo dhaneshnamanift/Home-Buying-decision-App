@@ -406,16 +406,16 @@
       rs.map(function (r) {
         var id = r.p.id, on = st.cmp.indexOf(id) >= 0, top = issues(r)[0], more = issues(r).length - 1;
         var changed = st.skip && r.p.devs.indexOf('d1') >= 0;
-        var next = r.action === 'investigate' ? '<span class="sl-next t-caution">' + ic('search', 'sm') + 'Investigate first</span>' : '<span class="sl-next">' + ic(ACT[r.action][1], 'sm') + ACT[r.action][0] + '</span>';
+        var next = r.action === 'investigate' ? '<span class="sl-next">' + ic('search', 'sm') + 'Investigate</span>' : '<span class="sl-next">' + ic(ACT[r.action][1], 'sm') + ACT[r.action][0] + '</span>';
         return '<div class="card sl-card">' +
           '<div class="sl-top"><div class="sl-ph tap" data-go="#p-' + id + '">' + photo(r.p, 84, true) + '<button class="sl-pick' + (on ? ' on' : '') + '" data-a="cmp" data-v="' + id + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Remove from' : 'Add to') + ' comparison">' + (on ? ic('check', 'sm') : '') + '</button></div>' +
           '<div class="sl-main tap" data-go="#p-' + id + '">' +
             '<div class="sl-row"><b class="sl-name">' + esc(NM(r.p)) + '</b><span class="price">' + lakh(r.p.price) + '</span></div>' +
             '<div class="sl-sub"><span class="xs muted">' + esc(r.p.locality.split(',')[0]) + ' · ' + r.p.bhk + ' BHK</span>' + next + '</div>' +
             '<div class="sl-sig">' + (r.fails.length ? '<span class="xs muted">' + esc(r.fails[0].text) + '</span>' : fit(r.band)) + evi(r.ev) + '</div>' +
-            (top ? '<div class="sl-warn' + (top.severity === 'high' ? ' high' : '') + '">' + ic('alert', 'sm') + '<span>' + esc(issueLabel(top)) + (more > 0 ? ' · +' + more : '') + '</span></div>' : '') +
-            (changed ? '<div class="sl-warn info">' + ic('train', 'sm') + '<span>Nearby metro stage changed</span></div>' : '') +
           '</div></div>' +
+          (top ? '<div class="sl-note">' + '<span class="sl-note-ic ' + (top.severity === 'high' ? 't-risk' : 't-caution') + '">' + ic('alert', 'sm') + '</span><span class="sl-note-t">' + esc(issueLabel(top)) + (more > 0 ? '<span class="muted"> · +' + more + ' more</span>' : '') + '</span><span class="sl-note-a" data-go="#p-' + id + '-evidence">Details</span></div>' : '') +
+          (changed ? '<div class="sl-note">' + '<span class="sl-note-ic t-info">' + ic('train', 'sm') + '</span><span class="sl-note-t">Nearby metro stage changed</span><span class="sl-note-a" data-go="#p-' + id + '-future">View</span></div>' : '') +
           '<div class="sl-foot">' +
             '<div class="sl-chips" role="group" aria-label="Status">' + Object.keys(SL).map(function (k) { var sel = st.shortlist[id] === k; return '<button class="sl-chip' + (sel ? ' on' : '') + '" data-a="slst" data-id="' + id + '" data-v="' + k + '" aria-pressed="' + sel + '">' + SL[k] + '</button>'; }).join('') + '</div>' +
           '</div></div>';

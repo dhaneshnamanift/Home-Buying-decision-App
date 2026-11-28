@@ -715,3 +715,13 @@ h1.h, h2.h { letter-spacing: -.025em; }
 .sl-pick .i { width: 13px; height: 13px; }
 .sl-chips { gap: 2px; }
 .sl-chip { padding: 4px 9px; }
+
+/* ---------- Shortlist: issue note as its own quiet row (2026-11-28) ---------- */
+.sl-note { display: flex; align-items: center; gap: .5rem; margin-top: .625rem; padding: .5rem .625rem; border-radius: 12px; background: var(--chip-bg); }
+.sl-note + .sl-note { margin-top: .375rem; }
+.sl-note-ic { display: grid; place-items: center; flex: none; }
+.sl-note-ic .i { width: 14px; height: 14px; }
+.sl-note-t { flex: 1; min-width: 0; font-size: .75rem; font-weight: 500; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sl-note-t .muted { font-weight: 400; }
+.sl-note-a { flex: none; font-size: .75rem; font-weight: 600; color: var(--ink-muted); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--tint-200); }
+.sl-page .sl-foot { margin-top: .625rem; }
