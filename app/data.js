@@ -307,6 +307,14 @@ DR.PROPERTIES = [
   var invNames = { p1: 'Meridian Heights', p2: 'Altura Residences', p3: 'Parkline Suites', p4: 'Ridgeview Homes', p5: 'Expressway Square',
     p6: 'Vantage Towers', p7: 'Crestline Avenue', p8: 'Orchard Villas', p9: 'Metro Edge Residences', p10: 'Studio Central' };
   DR.PROPERTIES.forEach(function (p) { p.inv = inv[p.id]; p.invName = invNames[p.id]; });
+  /* Sample photos (Unsplash License, free to use). Representative only, NOT photos of these fictional projects.
+     The UI labels them "Sample photo". If images can't load (e.g. a host blocks external images), the SVG illustration shows instead. */
+  var ext = { p1: '1545324418-cc1a3fa10c00', p2: '1624204386084-dd8c05e32226', p3: '1551361415-69c87624334f', p4: '1564471925181-982d3a6c1a3f',
+    p5: '1460317442991-0ec209397118', p6: '1479839672679-a46483c0e7c8', p7: '1565363887715-8884629e09ee', p8: '1580587771525-78b9dba3b914',
+    p9: '1525953776754-6c4b7ee655ab', p10: '1568369366985-373beced16ff' };
+  var interiors = ['1628592102751-ba83b0314276', '1665249934445-1de680641f50', '1629042306558-7d1e15cc02fa', '1745429523617-0d837856ca35'];
+  DR.PROPERTIES.forEach(function (p, i) { p.photos = [ext[p.id], interiors[i % 4], interiors[(i + 1) % 4]]; });
+  DR.photoUrl = function (id, w) { return 'https://images.unsplash.com/photo-' + id + '?w=' + (w || 800) + '&q=70&auto=format&fit=crop'; };
 })();
 
 DR.INVEST_CRITERIA = { yield: 'Rental yield', demand: 'Rental demand', growth: 'Development potential', delivery: 'Delivery certainty' };

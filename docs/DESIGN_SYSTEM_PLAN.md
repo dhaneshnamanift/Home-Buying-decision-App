@@ -1,6 +1,6 @@
 # Design System Plan
 
-> **Current system (2026-11-28): "Soft UI Evolution"**. The tokens live in `app/styles.css` `:root`, and the source is saved at `docs/reference/design-soft-ui-evolution.md`. Soft base `#F6F9FC`, white cards with soft layered shadows, charcoal ink `#1F2933`, soft blue `#87CEEB` CTAs with `#0F2A3A` text, `#1F6F99` for links and active text, pink `#FFB6C1` for AI identity, green `#90EE90` for switches, system font and JetBrains Mono, 10px buttons, 12px cards, 20px chips, blue inset tab underline. See DECISION_LOG DL26 (it replaced the short-lived Zapier Warm system, DL25).
+> **Current direction (2026-11-28): the user's real-estate app references.** Pure white page, soft grey `#F5F5F2` cards, ink `#1C1D1A`, muted `#6B6E66`, dark olive `#2F3428` pill CTAs with white text, Plus Jakarta Sans and JetBrains Mono, 20–24px cards, pill chips and buttons, a floating pill bottom nav, white circular icon buttons on photos, spec pills and tiles, and labelled Unsplash sample photos with an SVG fallback. Tokens are in `app/styles.css` (`:root` plus the "Real-estate reference layer"). See DECISION_LOG DL27. The earlier Zapier Warm (DL25) and Soft UI (DL26) systems were replaced.
 
 **Source:** `design.md` ("Zero Interface", version alpha). It was supplied in chat on 2026-11-24 and saved verbatim as [reference/design.md](reference/design.md) (that copy is never edited).
 **Status:** Derived from design.md. Conflicts are listed in §7. Items marked 🟡 use my proposed resolution until you decide otherwise.

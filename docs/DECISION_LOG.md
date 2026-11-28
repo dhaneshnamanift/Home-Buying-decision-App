@@ -39,5 +39,7 @@ Defaults for Q1–Q7 and all proposed decisions were accepted by the user on 202
 
 | DL26 | Visual system switched again to **"Soft UI Evolution"** (supersedes DL25, user disliked the warm/orange look). Soft base #F6F9FC with white cards and soft shadows, charcoal ink #1F2933, system font + JetBrains Mono, 10px buttons, 12px cards, 20px chips. Soft blue #87CEEB CTAs with dark text (9:1); #1F6F99 for blue text and links. Soft pink #FFB6C1 marks AI content (not used as text: 1.7:1 would fail AA). Soft green #90EE90 for on-switches. Issue notes use a soft amber tint so warnings don't look like AI. Dark mode retuned to cool charcoal | ✅ (user, 2026-11-28) | styles.css |
 
+| DL27 | Visual direction set from the user's two real-estate app references (supersedes DL25 and DL26): **pure white page**, soft grey #F5F5F2 cards, dark olive #2F3428 pill CTAs with white text, Plus Jakarta Sans, 20–24px rounded cards, a floating pill bottom nav, white circular icon buttons, and spec pills and tiles. **Sample property photos** from Unsplash (Unsplash License) are labelled "Sample photo", with the SVG illustration as an automatic fallback (the claude.ai artifact blocks external images). A toast bug was fixed (toasts were wiped by the redraw) | ✅ (user, 2026-11-28) | styles.css, app.js |
+
 ## Open questions
 None blocking. Waiting on approval of DL19–DL20 and the go-ahead to start building.

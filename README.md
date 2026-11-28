@@ -4,6 +4,8 @@
 
 Backup link: https://claude.ai/artifact/4P8qmtSgkKWtzhCoURykAn (voice input works only on the Vercel link)
 
+Property photos are representative samples from [Unsplash](https://unsplash.com) (Unsplash License), labelled "Sample photo" in the app. They are not photos of these fictional projects.
+
 Open it on desktop for the phone view plus walkthrough notes, or on a phone for the full-screen app. Use **Load demo couple** or **Load demo investor** to start.
 
 A research and decision room for first-time homebuyers in Delhi NCR. **All projects, builders, documents and developments are fictional and simulated.** Locality names are real.
