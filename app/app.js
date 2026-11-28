@@ -402,9 +402,9 @@
     var nRisk = rs.reduce(function (a, r) { return a + issues(r).filter(function (f) { return f.severity === 'high'; }).length; }, 0);
     var h = '<div class="sl-page"><div class="sl-sum">' +
       '<div><b>' + ids.length + '</b><span>saved</span></div>' +
-      '<div class="t-info"><b>' + nVisit + '</b><span>ready to visit</span></div>' +
-      '<div class="t-caution"><b>' + nCheck + '</b><span>need checking</span></div>' +
-      '<div class="' + (nRisk ? 't-risk' : 't-pos') + '"><b>' + nRisk + '</b><span>' + (nRisk === 1 ? 'high risk' : 'high risks') + '</span></div></div>' +
+      '<div><b>' + nVisit + '</b><span>ready to visit</span></div>' +
+      '<div><b>' + nCheck + '</b><span>need checking</span></div>' +
+      '<div><b>' + nRisk + '</b><span>' + (nRisk === 1 ? 'high risk' : 'high risks') + '</span></div></div>' +
       '<p class="small muted sl-hint">' + ic('scale', 'sm') + ' Tap <b>Compare</b> on 2–3 homes to see them side by side.</p>' +
       rs.map(function (r) {
         var id = r.p.id, on = st.cmp.indexOf(id) >= 0, is = issues(r), top = is[0];
@@ -413,13 +413,12 @@
           '<div class="sl-top"><div class="sl-ph tap" data-go="#p-' + id + '">' + photo(r.p, 96, true) + '</div>' +
           '<div class="sl-main tap" data-go="#p-' + id + '"><div class="sl-row"><b class="sl-name">' + esc(NM(r.p)) + '</b><span class="price">' + lakh(r.p.price) + '</span></div>' +
           '<div class="xs muted">' + esc(r.p.locality) + ' · ' + r.p.bhk + ' BHK ' + r.p.type.toLowerCase() + '</div>' +
-          '<div class="sl-badges">' + (r.fails.length ? tb(esc(r.fails[0].text), 'risk', 'alert') : tb(r.band + ' fit', FIT_TONE[r.band], 'checkCircle')) + tb(r.ev.level + ' evidence', EV_TONE[r.ev.level], 'fileText') + '</div></div>' +
+          '<div class="sl-badges">' + (r.fails.length ? '<span class="small muted">' + esc(r.fails[0].text) + '</span>' : fit(r.band)) + evi(r.ev) + '</div></div>' +
           '</div>' +
-          (top ? '<div class="sl-issue ' + (top.severity === 'high' ? 't-risk' : 't-caution') + '">' + ic('alert', 'sm') + '<span>' + esc(issueLabel(top)) + (is.length > 1 ? ' <span class="muted">· +' + (is.length - 1) + ' more</span>' : '') + '</span><span class="more" data-go="#p-' + id + '-evidence">Details</span></div>'
-            : '<div class="sl-issue t-pos">' + ic('checkCircle', 'sm') + '<span>No open issues on critical facts</span></div>') +
+          (top ? '<div class="sl-gap"></div>' + issueRow(r) : '') +
           (changed ? '<div class="sl-issue t-info">' + ic('train', 'sm') + '<span>Nearby metro stage changed</span><span class="more" data-go="#p-' + id + '-future">View</span></div>' : '') +
-          '<div class="sl-next"><span class="sl-ns"><span class="xs muted">Next step</span>' + tb(ACT[r.action][0], ACT_TONE[r.action], ACT[r.action][1]) + '</span><button class="sl-cmp' + (on ? ' on' : '') + '" data-a="cmp" data-v="' + id + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Remove from' : 'Add to') + ' comparison">' + ic(on ? 'check' : 'plus', 'sm') + (on ? 'Comparing' : 'Compare') + '</button></div>' +
-          '<div class="sl-status" role="group" aria-label="Status">' + Object.keys(SL).map(function (k) { var sel = st.shortlist[id] === k; return '<button class="sl-st' + (sel ? ' on tb-' + SL_TONE[k] : '') + '" data-a="slst" data-id="' + id + '" data-v="' + k + '" aria-pressed="' + sel + '"><i class="dot-' + SL_TONE[k] + '"></i>' + SL[k] + '</button>'; }).join('') + '</div></div>';
+          '<div class="sl-next"><span class="sl-ns"><span class="xs muted">Next step</span>' + act(r.action) + '</span><button class="sl-cmp' + (on ? ' on' : '') + '" data-a="cmp" data-v="' + id + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Remove from' : 'Add to') + ' comparison">' + ic(on ? 'check' : 'plus', 'sm') + (on ? 'Comparing' : 'Compare') + '</button></div>' +
+          '<div class="sl-status" role="group" aria-label="Status">' + Object.keys(SL).map(function (k) { var sel = st.shortlist[id] === k; return '<button class="chip sl-st' + (sel ? ' on' : '') + '" data-a="slst" data-id="' + id + '" data-v="' + k + '" aria-pressed="' + sel + '">' + SL[k] + '</button>'; }).join('') + '</div></div>';
       }).join('') + '<div style="height:4rem"></div></div>';
     var cta = '<div class="sticky-cta" style="bottom:62px;border-top:0;background:transparent;box-shadow:none"><button class="btn primary block" data-go="#compare"' + (st.cmp.length < 2 ? ' disabled style="opacity:.4"' : '') + '>' + ic('scale') + ' Compare ' + st.cmp.length + ' homes</button></div>';
     return { title: 'Shortlist', html: h, after: cta };
